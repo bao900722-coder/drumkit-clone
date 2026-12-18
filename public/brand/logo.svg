@@ -1,1 +1,6 @@
-<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="22" height="22" rx="5" fill="#f2ede6"/><rect x="34" y="8" width="22" height="22" rx="5" fill="#f2ede6"/><rect x="8" y="34" width="22" height="22" rx="5" fill="#f2ede6"/><rect x="34" y="34" width="22" height="22" rx="5" fill="#ffb020"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Drumkit Clone">
+  <rect x="2" y="2" width="13" height="13" rx="3.5" fill="#ffb020"/>
+  <rect x="17" y="2" width="13" height="13" rx="3.5" fill="#5c5348"/>
+  <rect x="2" y="17" width="13" height="13" rx="3.5" fill="#5c5348"/>
+  <rect x="17" y="17" width="13" height="13" rx="3.5" fill="#5c5348"/>
+</svg>

@@ -196,13 +196,59 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+function jsonResponse(value,status=200){return Response.json(value,{status,headers:{'Cache-Control':'no-store'}})}
+const newId = prefix => prefix + crypto.randomUUID().replaceAll('-','').slice(-16);
+async function handleApi(request,env){
+  const url=new URL(request.url);
+  const contact=url.pathname==='/api/_site/contact';
+  if(!contact && url.pathname!=='/api/_site/events')return null;
+  if(request.method==='GET'||request.method==='HEAD') return Response.redirect(url.origin+(contact?'/contact/':'/'),303);
+  if(request.method!=='POST')return jsonResponse({error:'method'},405);
+  const origin=request.headers.get('origin');
+  if(origin && origin!==url.origin)return jsonResponse({error:'origin'},403);
+  if(Number(request.headers.get('content-length'))>32000)return jsonResponse({error:'size'},413);
+  const data=await request.json().catch(()=>null);
+  if(!data||typeof data!=='object')return jsonResponse({error:'invalid_body'},400);
+  const path=String(data.path|| (contact?'/contact/':'/')).split(/[?#]/)[0].slice(0,160);
+  const date=new Date().toISOString();
+  if(contact){
+    const {name='',email,message}=data;
+    if(typeof email!=='string'||email.length>254||!/^\S+@[^@\s]+\.\S+$/.test(email)||typeof message!=='string'||!message.trim()||message.length>5000||typeof name!=='string'||name.length>120)return jsonResponse({error:'invalid_fields'},400);
+    const raw=date.slice(0,10)+':'+(request.headers.get('cf-connecting-ip')||'local');
+    const visitor=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(raw)))).join('-');
+    const id=newId('msg_');
+    const result=await env.DB.prepare(`INSERT INTO shipsite_contact_messages(id,path,payload,visitor,created_at) SELECT ?,?,?,?,? WHERE (SELECT count(*) FROM shipsite_contact_messages WHERE visitor=? AND created_at>?)<6`).bind(id,path,JSON.stringify({name,email,message}),visitor,date,visitor,new Date(Date.now()-60000).toISOString()).run();
+    if(!result.meta.changes)return jsonResponse({error:'rate_limited'},429);
+    return jsonResponse({ok:true,id});
+  }
+  const {name}=data;
+  if(!['page_view','task_start','task_complete','task_error','export','paywall_shown','cta_click','price_view'].includes(name))return jsonResponse({error:'invalid_event'},400);
+  const props={};
+  for(const key of ['probe','retry','reason','error','capability','operation','tool','format','moment','offer_id','variant','experiment','product','where','source','utm_source','utm_medium','utm_campaign','utm_content']){
+    const v=data.props?.[key];
+    if(typeof v==='boolean'||typeof v==='number'||(typeof v==='string'&&/^[a-z\d _.:/-]{1,80}$/i.test(v)))props[key]=v;
+  }
+  if(request.headers.get('x-shipsite-probe')==='1'||request.headers.has('x-shipsite-qa-visit'))props.probe=1;
+  await env.DB.prepare(`INSERT INTO shipsite_events(id,name,path,props,sid,created_at,occurred_at) VALUES(?,?,?,?,NULL,?,?)`).bind(newId('evt_'),name,path,JSON.stringify(props),date,date).run();
+  return jsonResponse({ok:true});
+}
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
-    const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
+    // The site's own backend (contact form, the events kit's collector). It
+    // answers before the asset layer and flows through the same security
+    // headers below. A GET on an API address is a visitor opening it: they
+    // get a redirect to a page, never raw JSON or an error dump.
+    let api = null;
+    try { api = await handleApi(request, env, ctx); }
+    catch (error) {
+      console.warn(`api-error: ${error?.message ?? error}`);
+      api = jsonResponse({ error: "storage_unavailable" }, 503);
+    }
+    const response = api ?? await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
@@ -222,6 +268,9 @@ export default {
     else headers.delete("X-Frame-Options");
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
+    // Transport contract (preview_noindex): every page and redirect of a
+    // preview stays out of search engines. Production answers nothing here.
+    if (env.SHIPSITE_ENVIRONMENT !== "production") headers.set("X-Robots-Tag", "noindex, nofollow");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);
     const enforceScriptSrc = String(env.CSP_SCRIPT_SRC ?? "").toLowerCase() === "enforce";
     if (enforceScriptSrc && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {

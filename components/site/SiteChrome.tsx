@@ -1,0 +1,60 @@
+// components/site/SiteChrome.tsx — the site's own chrome: the header row, the
+// footer groups and the skip link. Built on the kit's Header/Footer (which
+// mount SiteEvents on every page), colored by the site's own sheet. The chrome
+// contract this file keeps: SiteHeader/SiteFooter exports, config.nav with
+// aria-current, config.brandLogo, config.footerGroups, config.footerNote.
+
+import type { ReactNode } from "react";
+import type { Route, SiteConfig } from "../../lib/site-config";
+import { Brand, Footer, Header } from "../Layout";
+import { uiStringsFor } from "../../lib/ui-strings";
+
+/** The header row: the brand mark, config.nav as its links (aria-current on
+ *  the page's own), the kit's drawer for narrow widths. */
+export function SiteHeader({ config, current }: { config: SiteConfig; current?: string }) {
+  const logo = config.brandLogo
+    ? <img src={config.brandLogo} alt="" width={28} height={28} />
+    : undefined;
+  return (
+    <Header
+      brand={<Brand name={config.brandName} logo={logo} />}
+      links={config.nav.map((link) => (
+        <a key={link.href} href={link.href} aria-current={link.href === current ? "page" : undefined}>{link.label}</a>
+      ))}
+      menuLabel="Menu"
+    />
+  );
+}
+
+/** The footer: one column per config.footerGroups group, the footerNote as the
+ *  small print under them. */
+export function SiteFooter({ config }: { config: SiteConfig }) {
+  return (
+    <Footer smallprint={config.footerNote ?? undefined}>
+      {(config.footerGroups ?? []).map((group) => (
+        <div key={group.title}>
+          <h3>{group.title}</h3>
+          <ul>
+            {group.links.map((link) => (
+              <li key={link.href}><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </Footer>
+  );
+}
+
+/** The shell every page of this site renders: skip link, header, <main>,
+ *  footer. SiteEvents rides on the kit's Header and Footer. */
+export function SitePage({ route, config, children }: { route: Route; config: SiteConfig; children: ReactNode }) {
+  const t = uiStringsFor(config.language);
+  return (
+    <>
+      <a className="ss-skip" href="#main">{t.skipToContent}</a>
+      <SiteHeader config={config} current={route.path} />
+      <main id="main">{children}</main>
+      <SiteFooter config={config} />
+    </>
+  );
+}
