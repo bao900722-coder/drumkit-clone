@@ -497,8 +497,10 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           <div className="ss-filebar">
             <span className="ss-filename">{fileName}</span>
             <button type="button" className="ss-quiet" onClick={() => changeRef.current?.click()}>{t.changeFile}</button>
-            <button type="button" className="ss-quiet ss-example" data-shipsite-example="" onClick={() => void loadExample()}>{t.exampleLoad}</button>
           </div>
+          {state === "empty" && (
+            <button type="button" className="ss-quiet ss-example" data-shipsite-example="" onClick={() => void loadExample()}>{t.exampleLoad}</button>
+          )}
           <p className="hint ss-example-credit" data-shipsite-example-credit="">
             {t.exampleCredit}{" "}
             <a href={t.exampleCreditHref} target="_blank" rel="noreferrer">{t.commonsLink}</a>

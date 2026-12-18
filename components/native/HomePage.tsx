@@ -13,7 +13,8 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
       blocks.push(
         <Section key={s.id} id={s.id} title={s.title} lead={s.body} band={!!s.steps}>
           <Points ordered={!!s.steps} items={(s.steps ?? s.items ?? []).map(p => ({ title: p.title, text: p.body }))} />
-          {s.items && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
+          {s.id === "adjust-sensitivity" && <p className="hint">Guide updated <time dateTime="2026-12-18">December 18, 2026</time></p>}
+          {s.id === "formats-and-privacy" && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
         </Section>
       );
     } else {
