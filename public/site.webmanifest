@@ -1,0 +1,16 @@
+{
+  "name": "Drumkit Clone",
+  "short_name": "Drumkit Clone",
+  "description": "Drop in a drum loop or a song. Drumkit Clone finds every hit, sorts kick, snare and hats, and exports a WAV kit for your sampler. Free and fully in your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#1b1714",
+  "theme_color": "#1b1714",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

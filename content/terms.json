@@ -1,0 +1,29 @@
+{
+  "title": "Terms of Service",
+  "description": "The terms for using Drumkit Clone: acceptable use, the warranty boundary, liability, termination and independence from the brands it names.",
+  "h1": "Terms of Service",
+  "heroText": "By using Drumkit Clone you agree to these plain terms. The tool is free and runs in your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site for its intended job: turning audio you have the right to use into a drum kit. Do not attempt to disrupt the site or use it to infringe others' rights. You are responsible for the material you process and for respecting the copyright of anything you slice."
+    },
+    {
+      "id": "warranty-and-liability",
+      "title": "Warranty and liability",
+      "body": "The tool is provided as is, with no guarantee of a particular result: automatic hit detection and sorting can be imperfect, and output quality depends on your input and device. To the fullest extent the law allows, the site's owner is not liable for losses arising from your use of the tool or what you make with it."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "If you breach these terms, the owner may suspend or end your access to the service and refuse further support. Since the tool is free and holds nothing of yours, ending access leaves you with nothing to reclaim from the site."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "Drumkit Clone is an independent site. It is not affiliated with, endorsed by or connected to any other tool, brand or company it may mention."
+    }
+  ]
+}
