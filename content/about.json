@@ -1,0 +1,35 @@
+{
+  "title": "About Drumkit Clone",
+  "description": "Who runs Drumkit Clone, how the loop-to-kit tool works in your browser, what it does not do, and how to reach the owner.",
+  "h1": "About Drumkit Clone",
+  "heroText": "Drumkit Clone is a free browser tool for producers and sample-pack makers who want a drum loop turned into a playable kit without hand-slicing every hit.",
+  "ctas": [
+    {
+      "label": "Write to the owner",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What it is and who it is for",
+      "body": "The site does one job: you drop in a drum loop, a break or a whole song, and it returns a kit of one-shots you can play on pads and export as WAV files. It is built for people making beats in a DAW who would otherwise chop hits by hand."
+    },
+    {
+      "id": "how-a-result-is-made",
+      "title": "How a result is made",
+      "body": "Your file is read and processed entirely on your own device: the tool finds each drum hit by its transient, slices it into a one-shot, classifies it as kick, snare, hat or other, and lets you export the sorted kit as a WAV ZIP. Because the work happens on your device, a very long file takes longer on a slower machine or phone, and sorting is automatic rather than perfect — a busy break can land a hit on the wrong pad."
+    },
+    {
+      "id": "what-it-does-not-do",
+      "title": "What it does not do",
+      "body": "By choice, the site has no accounts, no uploads, no paid plans and no collection of your audio. It is not a sample-pack download site and it is not a drum synthesizer; it only turns the material you bring into a kit."
+    },
+    {
+      "id": "who-runs-it",
+      "title": "Who runs it",
+      "body": "Drumkit Clone is an independent site run by its owner, with no company behind it and no affiliation with the other tools it mentions. Questions and corrections go through the contact form."
+    }
+  ]
+}

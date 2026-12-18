@@ -1,0 +1,33 @@
+{
+  "title": "Contact Drumkit Clone",
+  "description": "Write to Drumkit Clone about a wrong result, a missing feature or a privacy request, and what to include so it can be acted on.",
+  "h1": "Contact Drumkit Clone",
+  "heroText": "The message form below reaches the site's owner directly. Tell me what happened and I will read every message.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Most messages fall into three kinds, and each has what helps most.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Include the kind of file you dropped in (loop, break or song) and what you expected the kit to contain. I cannot replay your audio — it never leaves your device — so your description is the evidence."
+        },
+        {
+          "title": "A feature you are missing",
+          "body": "Say the job you were trying to finish, not just the button you looked for. Requests shape what gets built next."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Ask anything about how your audio is handled. There is nothing stored to delete, but questions are answered plainly."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What the site cannot help with",
+      "body": "I cannot clear copyright for the material you slice — you are responsible for having the right to use it — and I do not teach DAW workflows or general music production."
+    }
+  ]
+}
