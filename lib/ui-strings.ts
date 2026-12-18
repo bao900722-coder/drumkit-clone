@@ -41,6 +41,7 @@ export type UiStrings = {
   bpmRough: string;
   bpmMissing: string;
   exportZip: string;
+  exportWav: string;
   exportHint: string;
   exportEmptyHint: string;
   slicesTitle: string;
@@ -62,8 +63,14 @@ export type UiStrings = {
   errDecode: string;
   errEmpty: string;
   errSlice: string;
+  // example loop + pad sample downloads
+  exampleLoad: string;
+  exampleLoading: string;
+  exampleCredit: string;
+  commonsLink: string;
+  exampleCreditHref: string;
+  padSample: string;
   // contact form
-  emailLabel: string;
   emailPlaceholder: string;
   messageLabel: string;
   messagePlaceholder: string;
@@ -109,6 +116,7 @@ const en: UiStrings = {
   bpmRough: "a busy loop can land a little off",
   bpmMissing: "tempo unclear — this loop's hits are too uneven to estimate",
   exportZip: "Export kit ZIP",
+  exportWav: "Export kit WAV",
   exportHint: "Downloads a ZIP of category-named WAV one-shots",
   exportEmptyHint: "Nothing sliced yet — raise the sensitivity and slice again.",
   slicesTitle: "All slices",
@@ -127,7 +135,12 @@ const en: UiStrings = {
   errDecode: "Couldn't decode that audio — the file may be damaged or empty.",
   errEmpty: "That file holds no audible audio — nothing to slice.",
   errSlice: "Slicing failed on this file — try another one.",
-  emailLabel: "Your email",
+  exampleLoad: "Try an example loop",
+  exampleLoading: "Loading the example loop…",
+  exampleCredit: "Example loop: Casio MT-40 drum pattern, recorded by Maximilian Schönherr — CC BY-SA 4.0, from",
+  commonsLink: "Wikimedia Commons (CC BY-SA 4.0)",
+  exampleCreditHref: "https://commons.wikimedia.org/wiki/File:Casio_MT-40_Drumpattern.mp3",
+  padSample: "Download {name} sample (WAV)",
   emailPlaceholder: "you@example.com",
   messageLabel: "Your message",
   messagePlaceholder: "What happened, and what you expected instead",

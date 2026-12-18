@@ -23,23 +23,23 @@
       "steps": [
         {
           "title": "Drop in your audio",
-          "body": "Bring a drum loop, a break you want to chop, or a full song. Long files just take a little longer, because your device does the work."
+          "body": "Bring a drum loop, a break you want to chop, or a whole song — WAV, MP3, FLAC and OGG all work. Long files just take a little longer, because your device does the work."
         },
         {
           "title": "Hits are found for you",
-          "body": "Transient detection marks every kick, snare and hat in the material, so you never set slice points by hand the way beat slicing in a DAW makes you."
+          "body": "Transient detection marks every kick, snare and hat it hears. A busy break that comes back thin or crowded is one sensitivity notch away — the slider sits under More options, and slicing again takes seconds."
         },
         {
           "title": "Slices are sorted into a kit",
-          "body": "Each slice is classified as a kick, snare, hat or other and lands on its own one-shot."
+          "body": "Each slice is classified as a kick, snare, hat or other and lands on its own one-shot. The tool reads the loop's tempo off the hits and shows it as an estimate, never as a fact."
         },
         {
           "title": "Play the kit on the pads",
-          "body": "Tap the sampler pads or use your computer keyboard to hear each one-shot — no MIDI gear needed. Check the mapping before you take anything away."
+          "body": "Tap the twelve sampler pads or play them from your computer keyboard — kick on Space and B, snare on S and K, hats in a row on the right — no MIDI gear needed. Any pad's key can be remapped from its own badge."
         },
         {
           "title": "Export the WAV kit",
-          "body": "Download a ZIP of category-named WAV one-shots, ready to drop into the sampler of your DAW."
+          "body": "Download a ZIP of category-named WAV one-shots — kick-01.wav, snare-01.wav and so on, with the ZIP itself named after your file — ready to drop into the sampler of your DAW."
         }
       ]
     },
@@ -50,11 +50,11 @@
       "items": [
         {
           "title": "In",
-          "body": "Your drum loop, break or song, as an audio file from your own library."
+          "body": "Your drum loop, break or song — WAV, MP3, FLAC, OGG and anything else your browser can decode."
         },
         {
           "title": "Out",
-          "body": "A ZIP of WAV one-shots, named by category so kick, snare and hat files are easy to find."
+          "body": "A ZIP of 16-bit WAV one-shots, named by category (kick-01.wav, snare-01.wav, hat-01.wav) so kick, snare and hat files are easy to find."
         },
         {
           "title": "Privacy",
@@ -71,11 +71,15 @@
   "faq": [
     {
       "question": "What if a slice ends up on the wrong pad?",
-      "answer": "Sorting is automatic, and busy breaks can confuse it. Play the pads first and judge with your ears. If a file consistently sorts wrong, tell us through the contact form — include the kind of file you dropped in and what you expected, and it helps improve the tool."
+      "answer": "Sorting is automatic, and busy breaks can confuse it. Play the pads first and judge with your ears, and try a different sensitivity before you give up on a file — a lower number keeps fewer, cleaner hits. If a file consistently sorts wrong, tell us through the contact form — include the kind of file you dropped in and what you expected, and it helps improve the tool."
+    },
+    {
+      "question": "How do I load the kit into my DAW?",
+      "answer": "Export the kit ZIP, unpack it, and drag the WAV files into your DAW's sampler as one-shots — Ableton's Drum Rack, FL Studio's FPC, Logic's Sampler and Maschine all take them the same way. The category-named file names (kick-01.wav, snare-01.wav) map straight onto a drum rack sorted by sound."
     },
     {
       "question": "Does it work on a phone or tablet?",
-      "answer": "Yes, in a current browser. Everything runs on your device, so a long song takes longer on a phone than on a desktop, and a physical keyboard makes playing the pads easier."
+      "answer": "Yes, in a current browser. Everything runs on your device, so a long song takes longer on a phone than on a desktop, and the pads play by touch; a physical keyboard makes playing the kit faster."
     },
     {
       "question": "Is this the same tool as nodruma?",

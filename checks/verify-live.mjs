@@ -113,12 +113,22 @@ async function padStop(page) {
 }
 
 async function exportZip(page, name) {
-  const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 90000 }), page.click(".ss-export")]);
+  const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 90000 }), page.click('.ss-export[data-export="zip"]')]);
   const buf = readFileSync(await dl.path());
   must(buf.subarray(0, 2).toString("latin1") === "PK", `zip magic was ${JSON.stringify(buf.subarray(0, 2).toString("latin1"))}`);
   must(buf.length > 10000, `zip too small: ${buf.length}B`);
   must(/\.zip$/i.test(dl.suggestedFilename() ?? ""), `name ${dl.suggestedFilename()}`);
   downloads.push({ name, ok: true, type: "ZIP", bytes: buf.length });
+  return `${dl.suggestedFilename()} ${buf.length}B`;
+}
+
+async function exportWav(page, name) {
+  const [dl] = await Promise.all([page.waitForEvent("download", { timeout: 90000 }), page.click('.ss-export[data-export="wav"]')]);
+  const buf = readFileSync(await dl.path());
+  must(buf.subarray(0, 4).toString("latin1") === "RIFF", `wav magic was ${JSON.stringify(buf.subarray(0, 4).toString("latin1"))}`);
+  must(buf.length > 10000, `wav too small: ${buf.length}B`);
+  must(/\.wav$/i.test(dl.suggestedFilename() ?? ""), `name ${dl.suggestedFilename()}`);
+  downloads.push({ name, ok: true, type: "WAV", bytes: buf.length });
   return `${dl.suggestedFilename()} ${buf.length}B`;
 }
 
@@ -165,6 +175,18 @@ async function desktopRun(browser, fixture, { phone = false, chrome = false } = 
   }
 
   let kit = null;
+  await step(`${tag}:example-loop`, async () => {
+    const credit = await page.locator("[data-shipsite-example-credit]").first().textContent();
+    must(/Schönherr|Schonherr/.test(credit ?? ""), `credit names no author: ${(credit ?? "").slice(0, 60)}`);
+    const href = await page.locator("[data-shipsite-example-credit] a").first().getAttribute("href");
+    must(/commons\.wikimedia\.org/.test(href ?? ""), "credit links no source");
+    await page.click("[data-shipsite-example]");
+    await waitState(page, ["working", "success"], 30000);
+    await waitState(page, ["success"], 180000);
+    const pads = await page.locator(".ss-pad:not([disabled])").count();
+    must(pads > 0, "example produced no pads");
+    return `example → ${pads} pads, credit ok`;
+  });
   await step(`${tag}:real-upload-slice`, async () => {
     must(fixture, "no fixture available");
     kit = await runKit(page, fixture);
@@ -242,9 +264,10 @@ async function desktopRun(browser, fixture, { phone = false, chrome = false } = 
       return `re-sliced, ${pads} pads`;
     });
     await step("export-zip", async () => exportZip(page, "kit-zip"));
+    await step("export-wav", async () => exportWav(page, "kit-wav"));
     await step("loop-fits-1440", async () => {
       const fits = await page.evaluate((vh) => {
-        const parts = [".ss-filebar", ".ss-slice", ".ss-pads", ".ss-resulton", ".ss-export"];
+        const parts = [".ss-filebar", ".ss-slice", ".ss-pads", ".ss-resulton", '.ss-export[data-export="zip"]', '.ss-export[data-export="wav"]'];
         return parts.map((s) => {
           const el = document.querySelector(s);
           if (!el) return `${s}:missing`;
@@ -312,10 +335,15 @@ async function desktopRun(browser, fixture, { phone = false, chrome = false } = 
       return "tap plays and stops a pad";
     });
     await step("phone:export", async () => {
-      await page.locator(".ss-export").scrollIntoViewIfNeeded();
-      const vis = await page.locator(".ss-export").isVisible();
-      must(vis, "export not visible");
+      const z = page.locator('.ss-export[data-export="zip"]');
+      await z.scrollIntoViewIfNeeded();
+      must(await z.isVisible(), "zip export not visible");
       return await exportZip(page, "kit-zip-phone");
+    });
+    await step("phone:export-wav", async () => {
+      const w = page.locator('.ss-export[data-export="wav"]');
+      must(await w.isVisible(), "wav export not visible");
+      return await exportWav(page, "kit-wav-phone");
     });
   }
   await ctx.close();

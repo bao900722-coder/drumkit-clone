@@ -362,11 +362,22 @@ input[type="range"]::-moz-range-thumb {
 
 /* phone */
 @media (max-width: 480px) {
-  .ss-tool { padding: 14px; }
+  .ss-tool { padding: 14px 14px 72px; }
   .ss-pads { gap: 8px; }
   .ss-pad { min-block-size: 56px; font-size: 0.75rem; padding: 6px; }
   body { font-size: 16px; }
   .ss-wave { block-size: 96px; }
+  /* thumb bar: once the kit exists, the export action docks at the thumb */
+  .ss-tool[data-state="sliced"] .ss-export-foot {
+    position: sticky; bottom: 10px; z-index: 6;
+    display: grid; gap: 6px;
+    margin-block: 16px 0; padding: 10px;
+    background: var(--surface-alt);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+  }
+  .ss-tool[data-state="sliced"] .ss-export-foot .ss-export { inline-size: 100%; }
 }
 .support-form{display:grid;gap:20px;margin-inline:auto;width:min(100%,620px)}
 .support-form label{display:grid;gap:8px;text-align:left}

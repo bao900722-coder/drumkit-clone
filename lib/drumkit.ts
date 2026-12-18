@@ -64,8 +64,14 @@ export function computePeaks(buffer: AudioBuffer, columns = 320): number[] {
 }
 
 /** Onset detection: per-frame low/high energy flux, adaptive threshold
- *  (sensitivity 1..10 lowers it), peak-picking with a 40 ms refractory. */
-export function findOnsets(buffer: AudioBuffer, sensitivity: number): Onset[] {
+ *  (sensitivity 1..10 lowers it), peak-picking with a 40 ms refractory.
+ *  Async and chunked: a whole-song analysis yields to input every few ms,
+ *  so a sensitivity drag or a re-slice never freezes the page. */
+export async function findOnsets(
+  buffer: AudioBuffer,
+  sensitivity: number,
+  onProgress?: (p: number) => void,
+): Promise<Onset[]> {
   const ch0 = buffer.getChannelData(0);
   const ch1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : null;
   const n = ch0.length;
@@ -78,6 +84,7 @@ export function findOnsets(buffer: AudioBuffer, sensitivity: number): Onset[] {
   let prevLow = 0;
   let prevHigh = 0;
   let globalMax = 0;
+  let due = performance.now() + 12;
   for (let f = 0; f < frames; f++) {
     const from = f * hop;
     let low = 0;
@@ -97,6 +104,13 @@ export function findOnsets(buffer: AudioBuffer, sensitivity: number): Onset[] {
     prevLow = low;
     prevHigh = high;
     if (flux[f] > globalMax) globalMax = flux[f];
+    if (f % 48 === 47) {
+      onProgress?.((f / frames) * 0.75);
+      if (performance.now() >= due) {
+        await new Promise<void>((r) => setTimeout(r, 0));
+        due = performance.now() + 12;
+      }
+    }
   }
   if (globalMax <= 0) return [];
   const sens = Math.min(10, Math.max(1, sensitivity));
@@ -115,6 +129,13 @@ export function findOnsets(buffer: AudioBuffer, sensitivity: number): Onset[] {
     if (flux[f] > thr && flux[f] >= flux[f - 1] && flux[f] >= flux[f + 1] && f - last >= minGapFrames) {
       onsets.push({ time: refineTime(ch0, ch1, rate, (f * hop + win / 2) / rate), strength: Math.min(1, flux[f] / globalMax) });
       last = f;
+    }
+    if (f % 512 === 511) {
+      onProgress?.(0.75 + (f / frames) * 0.25);
+      if (performance.now() >= due) {
+        await new Promise<void>((r) => setTimeout(r, 0));
+        due = performance.now() + 12;
+      }
     }
   }
   return onsets;
@@ -227,15 +248,24 @@ export function estimateBpm(onsets: Onset[]): { bpm: number | null; rough: boole
   return { bpm: Math.round(best), rough: bestW / totalW < 0.4 };
 }
 
-/** Cut slices, classify them, number them per bucket, estimate the tempo. */
-export function assembleKit(buffer: AudioBuffer, onsets: Onset[]): Kit {
+/** Cut slices, classify them, number them per bucket, estimate the tempo.
+ *  Chunked: classifyAt scans up to 300 ms of audio per hit, so a whole
+ *  song's kit is built in yielded batches that never block input for long. */
+export async function assembleKit(
+  buffer: AudioBuffer,
+  onsets: Onset[],
+  onProgress?: (p: number) => void,
+): Promise<Kit> {
   const ch0 = buffer.getChannelData(0);
   const ch1 = buffer.numberOfChannels > 1 ? buffer.getChannelData(1) : null;
   const rate = buffer.sampleRate;
   const n = buffer.length;
   const counts: Record<Bucket, number> = { kick: 0, snare: 0, hat: 0, other: 0 };
   const preRoll = Math.round(rate * 0.004);
-  const hits: Hit[] = onsets.map((o, i) => {
+  const hits: Hit[] = [];
+  let due = performance.now() + 12;
+  for (let i = 0; i < onsets.length; i++) {
+    const o = onsets[i];
     const nextTime = i + 1 < onsets.length ? onsets[i + 1].time : buffer.duration;
     const startSample = Math.max(0, Math.round(o.time * rate) - preRoll);
     const voice = classifyAt(ch0, ch1, rate, startSample, Math.max(startSample + 64, Math.round(nextTime * rate)));
@@ -243,15 +273,22 @@ export function assembleKit(buffer: AudioBuffer, onsets: Onset[]): Kit {
     const gapEnd = Math.max(startSample + Math.round(rate * 0.03), Math.round((nextTime - 0.002) * rate));
     const endSample = Math.min(maxEnd, gapEnd, n);
     counts[voice.bucket] += 1;
-    return {
+    hits.push({
       time: o.time,
       strength: o.strength,
       bucket: voice.bucket,
       index: counts[voice.bucket],
       startSample,
       endSample: Math.max(startSample + 1, endSample),
-    };
-  });
+    });
+    if (i % 48 === 47) {
+      onProgress?.((i + 1) / onsets.length);
+      if (performance.now() >= due) {
+        await new Promise<void>((r) => setTimeout(r, 0));
+        due = performance.now() + 12;
+      }
+    }
+  }
   const { bpm, rough } = estimateBpm(onsets);
   return { hits, bpm, bpmRough: rough };
 }
@@ -372,4 +409,59 @@ export function buildZip(files: { name: string; data: ArrayBuffer }[]): ArrayBuf
   }
   out.set(end, pos);
   return out.buffer;
+}
+
+/** Kit WAV: every slice back to back, in the loop's order — the kit as one
+ *  standard 16-bit PCM WAV file (the reconstructed drum stem). Downloads
+ *  itself as <stem>-kit.wav. */
+export function downloadKitWav(buffer: AudioBuffer, hits: Hit[], fileName: string): void {
+  const rate = buffer.sampleRate;
+  const channels = Math.min(2, buffer.numberOfChannels);
+  const ordered = [...hits].sort((a, b) => a.startSample - b.startSample);
+  let frames = 0;
+  for (const h of ordered) frames += Math.max(1, h.endSample - h.startSample);
+  const bytes = frames * channels * 2;
+  const out = new ArrayBuffer(44 + bytes);
+  const view = new DataView(out);
+  const writeStr = (off: number, s: string) => {
+    for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i));
+  };
+  writeStr(0, "RIFF");
+  view.setUint32(4, 36 + bytes, true);
+  writeStr(8, "WAVE");
+  writeStr(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true);
+  view.setUint32(24, rate, true);
+  view.setUint32(28, rate * channels * 2, true);
+  view.setUint16(32, channels * 2, true);
+  view.setUint16(34, 16, true);
+  writeStr(36, "data");
+  view.setUint32(40, bytes, true);
+  const data: Float32Array[] = [];
+  for (let c = 0; c < channels; c++) data.push(buffer.getChannelData(c));
+  let off = 44;
+  for (const h of ordered) {
+    const start = Math.max(0, h.startSample);
+    const end = Math.min(buffer.length, Math.max(start + 1, h.endSample));
+    for (let i = start; i < end; i++) {
+      for (let c = 0; c < channels; c++) {
+        let v = data[c][i] ?? 0;
+        v = v < -1 ? -1 : v > 1 ? 1 : v;
+        view.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+        off += 2;
+      }
+    }
+  }
+  const stem = fileName.replace(/\.[^.]+$/, "").replace(/[^\w.-]+/g, "-") || "drumkit";
+  const blob = new Blob([out], { type: "audio/wav" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${stem}-kit.wav`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 5000);
 }

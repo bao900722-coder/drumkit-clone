@@ -15,6 +15,7 @@ import {
   buildZip,
   computePeaks,
   decodeAudioFile,
+  downloadKitWav,
   encodeWav,
   findOnsets,
   type Bucket,
@@ -32,6 +33,8 @@ const BUCKET_KEYS: Record<Bucket, string[]> = {
   other: ["A", "D", "F", "G"],
 };
 const ACCEPT = "audio/*,.wav,.mp3,.flac,.ogg,.oga,.m4a,.aac,.aiff,.aif,.opus,.webm";
+const EXAMPLE_URL = "/audio/casio-mt40-drumpattern.mp3";
+const EXAMPLE_NAME = "casio-mt40-drumpattern.mp3";
 const KNOWN_AUDIO = ["wav", "mp3", "flac", "ogg", "oga", "m4a", "aac", "aiff", "aif", "opus", "webm"];
 
 type ToolState = "empty" | "decoding" | "ready" | "working" | "sliced" | "error";
@@ -191,15 +194,18 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
   // ── slicing ──
   const frame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
 
-  const runSlice = useCallback(async () => {
+  const runSlice = useCallback(async (keepKit = false) => {
     const buffer = bufferRef.current;
     if (!buffer) return;
     const token = ++requestId.current;
     for (const src of sourcesRef.current.values()) src.stop();
     sourcesRef.current.clear();
     setListening(null);
-    setKit(null);
-    kitRef.current = null;
+    // a re-slice keeps the old kit on screen (and exportable) until the new one lands
+    if (!keepKit) {
+      setKit(null);
+      kitRef.current = null;
+    }
     setState("working");
     setErrorKey(null);
     setProgress(6);
@@ -210,12 +216,12 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
     let bpm: number | null = null;
     let bpmRough = true;
     try {
-      const onsets = findOnsets(buffer, sensRef.current);
+      const onsets = await findOnsets(buffer, sensRef.current, (p) => setProgress(6 + Math.round(p * 32)));
       setProgress(42);
       await frame();
       if (token !== requestId.current) return;
       setStageKey("stageSorting");
-      const assembled = assembleKit(buffer, onsets);
+      const assembled = await assembleKit(buffer, onsets, (p) => setProgress(42 + Math.round(p * 32)));
       hits = assembled.hits;
       bpm = assembled.bpm;
       bpmRough = assembled.bpmRough;
@@ -251,7 +257,42 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
     sensRef.current = value;
     if (stateRef.current === "sliced") {
       if (resliceTimer.current) window.clearTimeout(resliceTimer.current);
-      resliceTimer.current = window.setTimeout(() => { void runSlice(); }, 300);
+      resliceTimer.current = window.setTimeout(() => { void runSlice(true); }, 300);
+    }
+  }, [runSlice]);
+
+  // ── example: a real CC BY-SA drum loop (Casio MT-40 pattern, recorded by
+  // Maximilian Schönherr on Wikimedia Commons), fetched from the site and
+  // sliced exactly like a visitor's file ──
+  const loadExample = useCallback(async () => {
+    if (stateRef.current === "decoding" || stateRef.current === "working") return;
+    const token = ++requestId.current;
+    setState("decoding");
+    setStageKey("stageDecoding");
+    setErrorKey(null);
+    setProgress(4);
+    try {
+      const res = await fetch(EXAMPLE_URL);
+      if (!res.ok) throw new Error(String(res.status));
+      const raw = await res.blob();
+      const file = new File([raw], EXAMPLE_NAME, { type: "audio/mpeg" });
+      if (fileRef.current) {
+        const dt = new DataTransfer();
+        dt.items.add(file);
+        fileRef.current.files = dt.files;
+      }
+      setFileName(EXAMPLE_NAME);
+      if (token !== requestId.current) return;
+      const buffer = await decodeAudioFile(await file.arrayBuffer());
+      if (token !== requestId.current) return;
+      bufferRef.current = buffer;
+      await runSlice(true);
+    } catch {
+      if (token !== requestId.current) return;
+      setState("error");
+      setErrorKey("errDecode");
+      setStageKey("");
+      setProgress(0);
     }
   }, [runSlice]);
 
@@ -456,7 +497,12 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           <div className="ss-filebar">
             <span className="ss-filename">{fileName}</span>
             <button type="button" className="ss-quiet" onClick={() => changeRef.current?.click()}>{t.changeFile}</button>
+            <button type="button" className="ss-quiet ss-example" data-shipsite-example="" onClick={() => void loadExample()}>{t.exampleLoad}</button>
           </div>
+          <p className="hint ss-example-credit" data-shipsite-example-credit="">
+            {t.exampleCredit}{" "}
+            <a href={t.exampleCreditHref} target="_blank" rel="noreferrer">{t.commonsLink}</a>
+          </p>
           <div className="ss-wave" aria-hidden="true">
             {kit ? (
               <svg viewBox="0 0 1000 120" preserveAspectRatio="none">
@@ -581,9 +627,15 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
             </ul>
           </div>
           <div className="ss-tool-foot ss-export-foot">
-            <button type="button" className="ss-primary ss-export" data-export="zip" data-shipsite-export="zip" disabled={!kit || kit.hits.length === 0} onClick={exportZip}>
-              {t.exportZip}
-            </button>
+            <div className="ss-export-buttons">
+              <button type="button" className="ss-primary ss-export" data-export="zip" data-shipsite-export="zip" disabled={!kit || kit.hits.length === 0} onClick={exportZip}>
+                {t.exportZip}
+              </button>
+              <button type="button" className="ss-primary ss-export ss-export-wav" data-export="wav" data-shipsite-export="wav" disabled={!kit || kit.hits.length === 0}
+                onClick={() => { const b = bufferRef.current; if (b && kit) downloadKitWav(b, kit.hits, fileName); }}>
+                {t.exportWav}
+              </button>
+            </div>
             <span className="hint">{kit && kit.hits.length === 0 ? t.exportEmptyHint : t.exportHint}</span>
           </div>
         </div>
@@ -599,7 +651,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
             max={10}
             step={1}
             value={sens}
-            disabled={state === "decoding" || state === "working"}
+            disabled={state === "decoding"}
             onChange={(e) => onSens(Number(e.target.value))}
             aria-valuetext={`${sens} of 10`}
           />
