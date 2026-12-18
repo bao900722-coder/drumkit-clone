@@ -247,7 +247,11 @@ button:not(:disabled) { cursor: pointer; }
   transition: transform .12s ease, background-color .12s ease, border-color .12s ease, color .12s ease;
   -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
 }
-.ss-pad:disabled { opacity: .4; cursor: default; }
+.ss-pad-label {
+  display: block; text-align: center; padding: 10px;
+  color: var(--text-muted); font-family: var(--font-heading);
+  font-weight: 600; font-size: 0.8125rem;
+}
 .ss-export:disabled { opacity: .45; cursor: not-allowed; }
 .ss-slice-row[aria-pressed="true"] { background: var(--surface); color: var(--text); }
 .ss-tool[data-state="sliced"] .ss-pad { color: var(--bucket); border-color: var(--edge); }
@@ -364,6 +368,7 @@ input[type="range"]::-moz-range-thumb {
 @media (max-width: 480px) {
   .ss-tool { padding: 14px 14px 72px; }
   .ss-pads { gap: 8px; }
+  .ss-pad-label { font-size: 0.75rem; }
   .ss-pad { min-block-size: 56px; font-size: 0.75rem; padding: 6px; }
   body { font-size: 16px; }
   .ss-wave { block-size: 96px; }

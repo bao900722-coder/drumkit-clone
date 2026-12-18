@@ -553,9 +553,9 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
             {pads.length === 0
               ? PLACEHOLDER_BUCKETS.map((bucket) => (
                   <div className="ss-padcell" key={bucket}>
-                    <button type="button" className="ss-pad" data-bucket={bucket} style={{ "--bucket": `var(--kit-${bucket})` } as CSSProperties} disabled>
+                    <span className="ss-pad-label">
                       {bucket === "kick" ? t.kickLabel : bucket === "snare" ? t.snareLabel : bucket === "hat" ? t.hatsLabel : t.otherLabel}
-                    </button>
+                    </span>
                   </div>
                 ))
               : pads.map(({ hit, i }) => {
