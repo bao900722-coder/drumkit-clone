@@ -89,9 +89,10 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
   }, [t]);
   const hitName = useCallback((hit: Hit) => `${labelFor(hit.bucket)} ${hit.index}`, [labelFor]);
 
-  // pads: up to 12 of the strongest hits, bucket-ordered (kicks, snares,
-  // hats, others), keeping every slice's own name so pads and the slice
-  // list stay the same kit
+  // pads: a playable kit balanced across buckets — kicks, snares and hats
+  // keep their own pads (evenly spaced through the loop) so the grid rows
+  // map to the keyboard's common layout; leftovers fill up to 12. Every
+  // slice keeps its own name so pads and the slice list stay the same kit.
   const pads = useMemo<{ hit: Hit; i: number }[]>(() => {
     const current = kit;
     if (!current) return [];
@@ -99,7 +100,25 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
     if (withIndex.length <= PAD_CAP) {
       return withIndex.sort((a, b) => BUCKET_ORDER.indexOf(a.hit.bucket) - BUCKET_ORDER.indexOf(b.hit.bucket) || a.hit.time - b.hit.time);
     }
-    const chosen = [...withIndex].sort((a, b) => b.hit.strength - a.hit.strength).slice(0, PAD_CAP);
+    const cap: Record<Bucket, number> = { kick: 4, snare: 4, hat: 4, other: 2 };
+    const chosen: { hit: Hit; i: number }[] = [];
+    const taken = new Set<number>();
+    const even = (list: { hit: Hit; i: number }[], n: number) => {
+      const out: { hit: Hit; i: number }[] = [];
+      for (let k = 0; k < n && list.length > 0; k++) {
+        const pick = list[Math.round((k * (list.length - 1)) / Math.max(1, n - 1))];
+        if (!taken.has(pick.i)) { taken.add(pick.i); out.push(pick); }
+      }
+      return out;
+    };
+    for (const bucket of BUCKET_ORDER) {
+      const list = withIndex.filter((x) => x.hit.bucket === bucket).sort((a, b) => a.hit.time - b.hit.time);
+      chosen.push(...even(list, Math.min(cap[bucket], list.length)));
+    }
+    if (chosen.length < PAD_CAP) {
+      const rest = withIndex.filter((x) => !taken.has(x.i)).sort((a, b) => a.hit.time - b.hit.time);
+      chosen.push(...even(rest, PAD_CAP - chosen.length));
+    }
     return chosen.sort((a, b) => BUCKET_ORDER.indexOf(a.hit.bucket) - BUCKET_ORDER.indexOf(b.hit.bucket) || a.hit.time - b.hit.time);
   }, [kit]);
   const padKeys = useMemo(() => {
@@ -322,7 +341,12 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
         return;
       }
       const active = el;
-      if (active && active.tagName === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;
+      if (active && active.tagName === "BUTTON" && e.key === "Enter") return;
+      // Kit built: Space plays the kick pad instead of re-triggering the focused slice button.
+      if (active && active.tagName === "BUTTON" && e.key === " ") {
+        if (stateRef.current !== "sliced") return;
+        active.blur();
+      }
       const padsNow = pads;
       if (padsNow.length === 0) return;
       const norm = normalizeKey(e.key);
@@ -364,13 +388,14 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
   const bpmLine = kit
     ? kit.bpm
       ? kit.bpmRough
-        ? `${formatTemplate(t.bpmLine, { bpm: kit.bpm })} · ${t.bpmRough}`
+        ? `${formatTemplate(t.bpmLine, { bpm: kit.bpm })} — ${t.bpmRough}`
         : formatTemplate(t.bpmLine, { bpm: kit.bpm })
       : t.bpmMissing
     : "";
 
-  const primaryLabel = state === "empty" || (state === "error" && !bufferRef.current) ? t.addAudio : state === "decoding" ? t.decoding : state === "working" ? t.slicing : t.sliceTransients;
-  const primaryReady = state === "ready" || (state === "error" && !!bufferRef.current);
+  const primaryLabel = state === "empty" || (state === "error" && !bufferRef.current) ? t.addAudio : state === "decoding" ? t.decoding : state === "working" ? t.slicing : state === "sliced" ? t.sliceAgain : t.sliceTransients;
+  // actionable: a decoded buffer waiting to be sliced, a slice to redo, or a retry after an error
+  const primaryReady = state === "ready" || state === "sliced" || (state === "error" && !!bufferRef.current);
   const busy = state === "decoding" || state === "working";
 
   const onPickFile = (file: File | null | undefined) => {

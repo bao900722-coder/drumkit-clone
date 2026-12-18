@@ -222,7 +222,7 @@ async function handleApi(request,env){
     return jsonResponse({ok:true,id});
   }
   const {name}=data;
-  if(!['page_view','task_start','task_complete','task_error','export','paywall_shown','cta_click','price_view'].includes(name))return jsonResponse({error:'invalid_event'},400);
+  if(!['page_view','task_start','task_complete','task_error','export','paywall_shown','cta_click','price_view','checkout_cancel_return','checkout_failure_return','stylesheet_error','stylesheet_recovered','sample_share_created','sample_share_available','sample_share_opened','file_selected'].includes(name))return jsonResponse({error:'invalid_event'},400);
   const props={};
   for(const key of ['probe','retry','reason','error','capability','operation','tool','format','moment','offer_id','variant','experiment','product','where','source','utm_source','utm_medium','utm_campaign','utm_content']){
     const v=data.props?.[key];

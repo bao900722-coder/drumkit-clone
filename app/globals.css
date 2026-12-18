@@ -101,14 +101,16 @@ a:hover { color: var(--accent-hover); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 button:not(:disabled) { cursor: pointer; }
 
-/* skip link */
+/* skip link — hidden with a vertical shift, never a horizontal offset
+   (an off-canvas left would push it past the page's container) */
 .ss-skip {
-  position: absolute; left: -9999px; top: 0; z-index: 60;
+  position: absolute; left: 0; top: 0; z-index: 60;
+  transform: translateY(-200%);
   background: var(--accent); color: var(--on-accent);
   padding: 10px 16px; border-radius: 0 0 var(--radius-control) 0;
   font-family: var(--font-heading); font-weight: 600; font-size: 15px;
 }
-.ss-skip:focus { left: 0; }
+.ss-skip:focus { transform: translateY(0); }
 
 /* chrome colours (frame.css owns the chrome's layout) */
 .ss-header { background: var(--background); }
@@ -215,7 +217,10 @@ button:not(:disabled) { cursor: pointer; }
 /* hints and state switches */
 .hint { color: var(--text-muted); font-size: 0.8125rem; }
 .ss-slice { display: inline-flex; }
-.ss-tool[data-state="sliced"] .ss-slice { display: none; }
+/* sliced: the slice action returns as the kit's re-slice (secondary); the export is the primary */
+.ss-tool[data-state="sliced"] .ss-slice.ss-primary { background: transparent; color: var(--text); border: 2px solid var(--edge); }
+.ss-tool[data-state="sliced"] .ss-slice.ss-primary:hover:not([aria-disabled="true"]) { background: transparent; border-color: var(--accent); color: var(--accent); }
+.ss-tool[data-state="sliced"] .ss-slice.ss-primary:active:not([aria-disabled="true"]) { background: rgba(255, 176, 32, .12); }
 .ss-export { display: none; }
 .ss-tool[data-state="sliced"] .ss-export { display: inline-flex; }
 .ss-kithint { color: var(--text-muted); font-size: 0.8125rem; }
@@ -231,6 +236,7 @@ button:not(:disabled) { cursor: pointer; }
 
 /* pad kit — the signature grid */
 .ss-pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.ss-padcell { position: relative; min-inline-size: 0; }
 .ss-pad {
   position: relative; min-block-size: 64px;
   border-radius: var(--radius); background: var(--surface-alt);
@@ -248,7 +254,7 @@ button:not(:disabled) { cursor: pointer; }
 .ss-pad:hover:not(:disabled) { border-color: var(--accent); }
 .ss-pad:active:not(:disabled) { transform: scale(.97); }
 .ss-pad.play { background: var(--bucket); color: var(--on-accent) !important; animation: dkc-hit .2s ease-out; }
-.ss-pad.play .keybtn { color: var(--on-accent) !important; border-color: transparent; }
+.ss-pad.play + .keybtn { color: var(--on-accent) !important; border-color: transparent; }
 @keyframes dkc-hit { 0% { transform: scale(1.07); } 100% { transform: scale(1); } }
 .keybtn {
   position: absolute; inset-inline-end: 5px; inset-block-end: 4px;

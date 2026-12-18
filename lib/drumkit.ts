@@ -181,9 +181,9 @@ function classifyAt(ch0: Float32Array, ch1: Float32Array | null, rate: number, s
       break;
     }
   }
-  if (lowRatio >= 0.55) return { bucket: "kick", decay };
   if (decay <= 0.12 && highRatio >= 0.4) return { bucket: "hat", decay };
-  if (decay <= 0.25) return { bucket: "snare", decay };
+  if (lowRatio >= 0.7 && decay <= 0.32) return { bucket: "kick", decay };
+  if (decay <= 0.3) return { bucket: "snare", decay };
   return { bucket: "other", decay };
 }
 

@@ -7,6 +7,7 @@ export type UiStrings = {
   // chrome
   questions: string;
   skipToContent: string;
+  menu: string;
   // tool frame
   toolLabel: string;
   dropTitle: string;
@@ -15,6 +16,7 @@ export type UiStrings = {
   changeFile: string;
   addAudio: string;
   sliceTransients: string;
+  sliceAgain: string;
   slicing: string;
   decoding: string;
   freeHint: string;
@@ -75,6 +77,7 @@ export type UiStrings = {
 const en: UiStrings = {
   questions: "Questions about slicing",
   skipToContent: "Skip to content",
+  menu: "Menu",
   toolLabel: "Drumkit Clone — turn a drum loop into a playable kit",
   dropTitle: "Drop a drum loop or a whole song",
   chooseFile: "Choose file",
@@ -82,6 +85,7 @@ const en: UiStrings = {
   changeFile: "Change file",
   addAudio: "Add audio",
   sliceTransients: "Slice transients",
+  sliceAgain: "Slice again",
   slicing: "Slicing…",
   decoding: "Decoding…",
   freeHint: "Free · runs in your browser",
@@ -102,7 +106,7 @@ const en: UiStrings = {
   othersWord: "other",
   playHint: "Tap a pad to hear it — its key plays it too.",
   bpmLine: "≈ {bpm} BPM (estimated)",
-  bpmRough: "rough estimate — a busy loop can land a little off",
+  bpmRough: "a busy loop can land a little off",
   bpmMissing: "tempo unclear — this loop's hits are too uneven to estimate",
   exportZip: "Export kit ZIP",
   exportHint: "Downloads a ZIP of category-named WAV one-shots",
