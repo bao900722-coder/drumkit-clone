@@ -17,6 +17,40 @@
   ],
   "sections": [
     {
+      "id": "example-hit",
+      "title": "Hear a single hit from the example loop",
+      "body": "To extract one shots from a loop, select Try an example loop. The Casio MT-40 drum pattern is sliced automatically.",
+      "steps": [
+        {
+          "title": "Tap the first Kick pad",
+          "body": "Listen for the initial thump and let it fade. Tap again to hear that one shot without the rest of the pattern."
+        },
+        {
+          "title": "Check the opening beats",
+          "body": "Under All slices, play the first few hits in order. Listen for a second strike inside one slice or a slice that starts halfway through a fading sound."
+        }
+      ]
+    },
+    {
+      "id": "adjust-sensitivity",
+      "title": "When to raise or lower sensitivity",
+      "body": "Open More options and move Transient sensitivity one notch at a time.",
+      "items": [
+        {
+          "title": "Two strikes on one pad? Raise it.",
+          "body": "A soft hit after a loud one can go undetected. A higher setting can give that second hit its own pad."
+        },
+        {
+          "title": "Only a fading tail? Lower it.",
+          "body": "If the next slice sounds like the end of the previous hit, a lower setting can keep the two pieces together."
+        },
+        {
+          "title": "Compare the same opening beats",
+          "body": "The kit updates automatically when you stop moving the slider. Use Slice again to repeat the cut at the current setting. Replay the opening of All slices and listen for one clear strike per slice, with its tail intact."
+        }
+      ]
+    },
+    {
       "id": "how-it-works",
       "title": "From loop to kit in five steps",
       "body": "The page does one job and does it in one pass. Here is what happens between dropping your file in and opening the ZIP.",
