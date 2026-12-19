@@ -22,6 +22,10 @@ import {
   type Hit,
 } from "../../lib/drumkit";
 import { formatTemplate, type UiStrings } from "../../lib/ui-strings";
+// Report the export itself the moment the visitor presses it: the kit's own
+// export report waits 1.2 s for dedup, which a tab closed right after the
+// download never reaches, so the record lost every final-download export.
+import { track } from "../../lib/shipsite-events";
 
 const PAD_CAP = 12;
 const BUCKET_ORDER: Bucket[] = ["kick", "snare", "hat", "other"];
@@ -367,6 +371,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
       data: encodeWav(buffer, hit.startSample, hit.endSample),
     }));
     const blob = new Blob([buildZip(files)], { type: "application/zip" });
+    track("export", { format: "zip" });
     const base = (fileName || "loop").replace(/\.[^.]+$/, "").replace(/[^\w-]+/g, "-").slice(0, 40) || "loop";
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -654,7 +659,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                 {t.exportZip}
               </button>
               <button type="button" className="ss-primary ss-export ss-export-wav" data-export="wav" data-shipsite-export="wav" disabled={!kit || kit.hits.length === 0}
-                onClick={() => { const b = bufferRef.current; if (b && kit) downloadKitWav(b, kit.hits, fileName); }}>
+                onClick={() => { const b = bufferRef.current; if (b && kit) { track("export", { format: "wav" }); downloadKitWav(b, kit.hits, fileName); } }}>
                 {t.exportWav}
               </button>
             </div>
