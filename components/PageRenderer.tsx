@@ -1,3 +1,4 @@
+import { contactEmail } from "../lib/contact-email";
 import { ProductionAnalytics } from "./ProductionAnalytics";
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
@@ -321,6 +322,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": `${homeUrl}#organization`,
+    email: contactEmail,
     name: config.brandName,
     url: homeUrl,
     ...(config.brandLogo ? { logo: absoluteSiteUrl(config.brandLogo) } : {}),

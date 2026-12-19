@@ -7,6 +7,7 @@
 // aria-current (resolved from usePathname, overridable with the optional
 // currentPath prop), config.brandLogo, config.footerGroups, config.footerNote.
 
+import { contactEmail } from "../../lib/contact-email";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import type { Route, SiteConfig } from "../../lib/site-config";
@@ -36,7 +37,7 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
  *  small print under them. */
 export function SiteFooter({ config }: { config: SiteConfig }) {
   return (
-    <Footer smallprint={config.footerNote ?? undefined}>
+    <Footer smallprint={<>{config.footerNote} <a href={`mailto:${contactEmail}`}>{contactEmail}</a></>}>
       {(config.footerGroups ?? []).map((group) => (
         <div key={group.title}>
           <h3>{group.title}</h3>

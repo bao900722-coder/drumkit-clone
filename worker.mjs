@@ -234,6 +234,15 @@ async function handleApi(request,env){
 }
 export default {
   async fetch(request, env, ctx) {
+    if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
+      const incoming = new URL(request.url);
+      if (incoming.hostname.endsWith(".workers.dev")) {
+        const target = new URL(env.NEXT_PUBLIC_SITE_URL);
+        if (target.protocol === "https:" && target.hostname !== incoming.hostname) {
+          return Response.redirect(target.origin + incoming.pathname + incoming.search, 301);
+        }
+      }
+    }
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
