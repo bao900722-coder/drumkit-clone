@@ -501,10 +501,6 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           {state === "empty" && (
             <button type="button" className="ss-quiet ss-example" data-shipsite-example="" onClick={() => void loadExample()}>{t.exampleLoad}</button>
           )}
-          <p className="hint ss-example-credit" data-shipsite-example-credit="">
-            {t.exampleCredit}{" "}
-            <a href={t.exampleCreditHref} target="_blank" rel="noreferrer">{t.commonsLink}</a>
-          </p>
           <div className="ss-wave" aria-hidden="true">
             {kit ? (
               <svg viewBox="0 0 1000 120" preserveAspectRatio="none">

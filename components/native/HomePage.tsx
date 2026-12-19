@@ -33,6 +33,10 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
       <HeroTool id="kit" title={content.h1} intro={content.heroText}>
         <KitSlicer strings={t} />
       </HeroTool>
+      <p className="hint ss-example-credit" data-shipsite-example-credit="">
+        {t.exampleCredit}{" "}
+        <a href={t.exampleCreditHref} target="_blank" rel="noreferrer">{t.commonsLink}</a>
+      </p>
       {blocks}
     </SitePage>
   );

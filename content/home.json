@@ -5,7 +5,7 @@
   "heroText": "Drop in a drum loop or a whole song and this free drumkit clone hands you back a playable kit: every hit sliced into one-shots and sorted onto kick, snare, hat and other pads. Nothing is uploaded — the whole job runs in your browser, and you can export the kit as WAV files in a ZIP.",
   "ctas": [
     {
-      "label": "Drop a loop in and build the kit",
+      "label": "Add audio",
       "href": "/",
       "primary": true
     },
