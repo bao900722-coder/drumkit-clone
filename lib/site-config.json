@@ -706,6 +706,7 @@
     }
   ],
   "footerNote": "Drumkit Clone is an independent free tool. Your audio is processed entirely in your own browser — nothing is uploaded, and Drumkit Clone is not affiliated with any DAW, sampler or drum-machine brand it names.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-L0D7SH2DP0"
   },
