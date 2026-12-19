@@ -37,6 +37,7 @@ export type UiStrings = {
   hatsWord: string;
   othersWord: string;
   playHint: string;
+  playBlocked: string;
   bpmLine: string;
   bpmRough: string;
   bpmMissing: string;
@@ -100,7 +101,7 @@ const en: UiStrings = {
   sensitivity: "Transient sensitivity",
   sensitivityLow: "fewer, cleaner hits",
   sensitivityHigh: "more, closer hits",
-  yourKitHint: "Your kit lands here once the loop is sliced.",
+  yourKitHint: "Your kit lands here once sliced.",
   kickLabel: "Kick",
   snareLabel: "Snare",
   hatLabel: "Hat",
@@ -112,12 +113,13 @@ const en: UiStrings = {
   hatsWord: "hats",
   othersWord: "other",
   playHint: "Tap a pad to hear it — its key plays it too.",
+  playBlocked: "Audio blocked — click the page, then tap again.",
   bpmLine: "≈ {bpm} BPM (estimated)",
   bpmRough: "a busy loop can land a little off",
   bpmMissing: "tempo unclear — this loop's hits are too uneven to estimate",
   exportZip: "Export kit ZIP",
   exportWav: "Export kit WAV",
-  exportHint: "Downloads a ZIP of category-named WAV one-shots",
+  exportHint: "ZIP of category-named WAV one-shots",
   exportEmptyHint: "Nothing sliced yet — raise the sensitivity and slice again.",
   slicesTitle: "All slices",
   playWord: "Play",
@@ -137,8 +139,8 @@ const en: UiStrings = {
   errSlice: "Slicing failed on this file — try another one.",
   exampleLoad: "Try an example loop",
   exampleLoading: "Loading the example loop…",
-  exampleCredit: "Example loop: Casio MT-40 drum pattern, recorded by Maximilian Schönherr — CC BY-SA 4.0, from",
-  commonsLink: "Wikimedia Commons (CC BY-SA 4.0)",
+  exampleCredit: "Example: Casio MT-40 pattern © Maximilian Schönherr, CC BY-SA 4.0 —",
+  commonsLink: "Wikimedia Commons",
   exampleCreditHref: "https://commons.wikimedia.org/wiki/File:Casio_MT-40_Drumpattern.mp3",
   padSample: "Download {name} sample (WAV)",
   emailPlaceholder: "you@example.com",

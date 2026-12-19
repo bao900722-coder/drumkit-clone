@@ -61,6 +61,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
   const [kit, setKit] = useState<KitState | null>(null);
   const [sens, setSens] = useState(6);
   const [playing, setPlaying] = useState(new Set<number>());
+  const [audioBlocked, setAudioBlocked] = useState(false);
   const requestId = useRef(0);
   const [listening, setListening] = useState<number | null>(null);
   const [overrides, setOverrides] = useState<Map<number, string>>(new Map());
@@ -139,8 +140,19 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
   // ── audio: one shared context, one source per hit, instant start ──
   const ensureCtx = useCallback((): AudioContext => {
     if (!ctxRef.current) ctxRef.current = new AudioContext();
-    if (ctxRef.current.state === "suspended") void ctxRef.current.resume();
     return ctxRef.current;
+  }, []);
+
+  // The browser may start the context suspended (autoplay policy, headless,
+  // tab restored in the background). Wake it on the first gesture anywhere, so
+  // the first pad tap already has a running context to play into.
+  useEffect(() => {
+    const wake = () => {
+      const ctx = ctxRef.current;
+      if (ctx && ctx.state !== "running") ctx.resume().catch(() => {});
+    };
+    document.addEventListener("pointerdown", wake);
+    return () => document.removeEventListener("pointerdown", wake);
   }, []);
 
   const stopHit = useCallback((i: number) => {
@@ -152,11 +164,21 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
     setPlaying(new Set(sourcesRef.current.keys()));
   }, []);
 
-  const playHit = useCallback((i: number) => {
+  const playHit = useCallback(async (i: number) => {
     const buffer = bufferRef.current;
     const hit = kitRef.current?.hits[i];
     if (!buffer || !hit) return;
     const ctx = ensureCtx();
+    // autoplay policy: the context may sit suspended until a real user gesture
+    // resumes it — wait for it to actually run, or say why nothing can play
+    if (ctx.state !== "running") {
+      try { await ctx.resume(); } catch { /* resume may reject without a gesture */ }
+    }
+    if (ctx.state !== "running") {
+      setAudioBlocked(true);
+      return;
+    }
+    setAudioBlocked(false);
     const src = sourcesRef.current.get(i);
     if (src) { try { src.stop(); } catch { /* already ended */ } }
     const node = ctx.createBufferSource();
@@ -188,7 +210,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
 
   const toggleHit = useCallback((i: number) => {
     if (playing.has(i)) stopHit(i);
-    else playHit(i);
+    else void playHit(i);
   }, [playing, playHit, stopHit]);
 
   // ── slicing ──
@@ -309,6 +331,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
     setOverrides(new Map());
     setPlaying(new Set());
     sourcesRef.current.clear();
+    setAudioBlocked(false);
     setFileName(file.name);
     setState("decoding");
     setStageKey("stageDecoding");
@@ -569,6 +592,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                         style={{ "--bucket": `var(--kit-${hit.bucket})` } as CSSProperties}
                         aria-pressed={isPlaying}
                         aria-label={isPlaying ? formatTemplate(t.padStop, { name }) : formatTemplate(t.padPlay, { name })}
+                        title={audioBlocked ? t.playBlocked : undefined}
                         onClick={() => toggleHit(i)}
                         ref={(el) => {
                           if (el) padElsRef.current.set(i, el);
@@ -590,7 +614,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                   );
                 })}
           </div>
-          <p className="ss-kithint">{t.yourKitHint}</p>
+          <p className="ss-kithint" role="status">{audioBlocked ? t.playBlocked : t.yourKitHint}</p>
           <div className="ss-resulton" data-tool-output="" aria-live="polite">
             <p className="hint">{summary}</p>
             <p className="ss-bpm">{bpmLine}</p>
