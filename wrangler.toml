@@ -21,6 +21,9 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-ee2e3443-4f1-drumkit-clone.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_ee2e3443-4f1"
+WAFFO_STORE_ID = "STO_1UqahNmaa9Spf43QiaabFY"
+WAFFO_PRODUCT_STUDIO = "PROD_19uUTIcDGY9kXCB3mgQsbj"
 
 [env.preview]
 name = "drumkit-clone-preview"
@@ -41,6 +44,9 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-ee2e3443-4f1-drumkit-clone.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_ee2e3443-4f1"
+WAFFO_STORE_ID = "STO_1UqahNmaa9Spf43QiaabFY"
+WAFFO_PRODUCT_STUDIO = "PROD_19uUTIcDGY9kXCB3mgQsbj"
 
 [env.production]
 name = "drumkit-clone"
@@ -61,6 +67,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://drumkit.yizuolab.com"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_ee2e3443-4f1"
+WAFFO_STORE_ID = "STO_1UqahNmaa9Spf43QiaabFY"
+WAFFO_PRODUCT_STUDIO = "PROD_19uUTIcDGY9kXCB3mgQsbj"
 
 [[env.preview.d1_databases]]
 binding = "DB"

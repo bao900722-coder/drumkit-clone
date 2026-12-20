@@ -70,6 +70,16 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
   const [listening, setListening] = useState<number | null>(null);
   const [overrides, setOverrides] = useState<Map<number, string>>(new Map());
   const [over, setOver] = useState(false);
+  const [depth, setDepth] = useState<16 | 24>(16);
+  const [studio, setStudio] = useState<{ entitled: boolean; open: boolean }>({ entitled: false, open: false });
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/pay/status", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => { if (alive && d) setStudio({ entitled: d.entitled === true, open: d.ready === true && d.keysBound === true && d.publicSales !== false }); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   const bufferRef = useRef<AudioBuffer | null>(null);
   const kitRef = useRef<KitState | null>(null);
@@ -659,11 +669,34 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                 {t.exportZip}
               </button>
               <button type="button" className="ss-primary ss-export ss-export-wav" data-export="wav" data-shipsite-export="wav" disabled={!kit || kit.hits.length === 0}
-                onClick={() => { const b = bufferRef.current; if (b && kit) { track("export", { format: "wav" }); downloadKitWav(b, kit.hits, fileName); } }}>
+                onClick={() => {
+                  const b = bufferRef.current;
+                  if (!b || !kit) return;
+                  if (depth === 24 && !studio.entitled) { track("paywall_shown"); return; }
+                  track("export", { format: "wav", depth });
+                  downloadKitWav(b, kit.hits, fileName, depth);
+                }}>
                 {t.exportWav}
               </button>
+              {studio.open ? (
+                <Field label={t.exportDepth} htmlFor="export-depth">
+                  <select id="export-depth" value={depth} onChange={(e) => setDepth(e.target.value === "24" ? 24 : 16)}>
+                    <option value="16">{t.depth16}</option>
+                    <option value="24">{t.depth24}</option>
+                  </select>
+                </Field>
+              ) : null}
             </div>
-            <span className="hint">{kit && kit.hits.length === 0 ? t.exportEmptyHint : t.exportHint}</span>
+            {depth === 24 && !studio.entitled ? (
+              <p className="hint" role="status">
+                {t.studioGate}
+                {studio.open ? <> <a href="/api/pay/checkout?plan=studio">{t.studioUnlockCta}</a></> : null}
+              </p>
+            ) : depth === 24 && studio.entitled ? (
+              <p className="hint">{t.studioUnlocked}</p>
+            ) : (
+              <span className="hint">{kit && kit.hits.length === 0 ? t.exportEmptyHint : t.exportHint}</span>
+            )}
           </div>
         </div>
       </div>

@@ -17,6 +17,59 @@
   ],
   "sections": [
     {
+      "id": "original-loop-inputs",
+      "title": "Original loop and input formats",
+      "body": "To extract one shots from a loop, start from a real recording. The Casio MT-40 drum pattern used on this page (© Maximilian Schönherr, CC BY-SA 4.0 — Wikimedia Commons) is a short WAV loop; your own drum loop, break or whole song works the same way — WAV, MP3, FLAC and OGG are all accepted, and nothing is uploaded.",
+      "items": [
+        {
+          "title": "What to bring",
+          "body": "A short, clean drum loop gives the clearest slices; a whole song also works and just takes longer."
+        },
+        {
+          "title": "How to load it",
+          "body": "Select Choose file to use your own audio, or Try an example loop to follow along with the same Casio MT-40 pattern."
+        }
+      ]
+    },
+    {
+      "id": "slices-from-example",
+      "title": "Make slices from the example loop",
+      "body": "With the example loop loaded, this free drumkit clone turns the pattern into drum one-shots you can check by ear, then export.",
+      "steps": [
+        {
+          "title": "Load the example",
+          "body": "To extract one shots from a loop, select Try an example loop. The Casio MT-40 drum pattern is sliced automatically."
+        },
+        {
+          "title": "The loop becomes slices",
+          "body": "Transient detection marks every kick, snare and hat it hears in the pattern and turns each into its own one-shot."
+        },
+        {
+          "title": "Slices sorted into a kit",
+          "body": "Each slice is classified and lands on its pad — Kick, Snare, Hats or Other — ready to tap."
+        }
+      ]
+    },
+    {
+      "id": "audition-first-kick",
+      "title": "Audition the first Kick and consecutive slices",
+      "body": "Listen before you export: play back the slices and check that each one is a single, clean hit.",
+      "steps": [
+        {
+          "title": "Tap the first Kick pad",
+          "body": "Listen for the initial thump and let it fade. Tap again to hear that one shot without the rest of the pattern."
+        },
+        {
+          "title": "Check the opening beats",
+          "body": "Under All slices, play the first few hits in order. Listen for a second strike inside one slice or a slice that starts halfway through a fading sound."
+        },
+        {
+          "title": "What good slices sound like",
+          "body": "If two hits landed on one pad, or a slice starts mid-sound, go to the sensitivity section below and adjust before exporting."
+        }
+      ]
+    },
+    {
       "id": "example-hit",
       "title": "Hear a single hit from the example loop",
       "body": "To extract one shots from a loop, select Try an example loop. The Casio MT-40 drum pattern is sliced automatically.",
@@ -33,20 +86,39 @@
     },
     {
       "id": "adjust-sensitivity",
-      "title": "When to raise or lower sensitivity",
+      "title": "Sensitivity: missed hits and slices cut too fine",
       "body": "Open More options and move Transient sensitivity one notch at a time.",
       "items": [
         {
-          "title": "Two strikes on one pad? Raise it.",
+          "title": "Missed hit? Raise it.",
           "body": "A soft hit after a loud one can go undetected. A higher setting can give that second hit its own pad."
         },
         {
-          "title": "Only a fading tail? Lower it.",
+          "title": "Cut too fine? Lower it.",
           "body": "If the next slice sounds like the end of the previous hit, a lower setting can keep the two pieces together."
         },
         {
           "title": "Compare the same opening beats",
           "body": "The kit updates automatically when you stop moving the slider. Use Slice again to repeat the cut at the current setting. Replay the opening of All slices and listen for one clear strike per slice, with its tail intact."
+        }
+      ]
+    },
+    {
+      "id": "export-your-slices",
+      "title": "Export the slices as your kit",
+      "body": "When every slice you tapped sounds like one clean hit, take the kit with you and play it where you make music.",
+      "steps": [
+        {
+          "title": "Download the ZIP",
+          "body": "Select Export kit to save a ZIP of 16-bit WAV one-shots, named after your file, ready for any sampler."
+        },
+        {
+          "title": "Load it into your sampler",
+          "body": "Unpack the ZIP and drag the WAV files into your DAW's drum rack — Ableton's Drum Rack, FL Studio's FPC, Logic's Sampler and Maschine all take them the same way."
+        },
+        {
+          "title": "Re-cut any time",
+          "body": "Nothing was uploaded, so the original loop is still yours alone: come back, move the sensitivity a notch and export again whenever a pad needs it."
         }
       ]
     },
@@ -93,6 +165,21 @@
         {
           "title": "Privacy",
           "body": "Processing happens locally on your device. The site stores nothing."
+        }
+      ]
+    },
+    {
+      "id": "free-vs-studio",
+      "title": "Free to slice. One optional Studio unlock.",
+      "body": "The tool is free and stays free: unlimited loops, the pads and keys, the ZIP of category-named 16-bit WAV one-shots and the 16-bit WAV kit stem. Studio is a single $9 purchase, no subscription, that adds a 24-bit option to the WAV kit stem export — for mastering from the stem.",
+      "items": [
+        {
+          "title": "Free — $0 forever",
+          "body": "Everything the tool does today: unlimited WAV, MP3, FLAC and OGG loops, transient slicing with sensitivity control, the pad kit and both 16-bit exports. No account, nothing uploaded."
+        },
+        {
+          "title": "Studio — $9 once",
+          "body": "Everything in Free plus a 24-bit WAV kit stem export. Bought once, kept on this browser; no subscription, no account needed."
         }
       ]
     },

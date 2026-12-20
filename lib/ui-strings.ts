@@ -45,6 +45,12 @@ export type UiStrings = {
   exportWav: string;
   exportHint: string;
   exportEmptyHint: string;
+  exportDepth: string;
+  depth16: string;
+  depth24: string;
+  studioGate: string;
+  studioUnlockCta: string;
+  studioUnlocked: string;
   slicesTitle: string;
   playWord: string;
   stopWord: string;
@@ -121,6 +127,12 @@ const en: UiStrings = {
   exportWav: "Export kit WAV",
   exportHint: "ZIP of category-named WAV one-shots",
   exportEmptyHint: "Nothing sliced yet — raise the sensitivity and slice again.",
+  exportDepth: "Export depth",
+  depth16: "16-bit",
+  depth24: "24-bit Studio",
+  studioGate: "24-bit WAV is the Studio unlock — one $9 purchase, yours forever. The free path keeps exporting 16-bit.",
+  studioUnlockCta: "Unlock 24-bit export — $9 once",
+  studioUnlocked: "Studio unlocked — 24-bit WAV is yours.",
   slicesTitle: "All slices",
   playWord: "Play",
   stopWord: "Stop",
