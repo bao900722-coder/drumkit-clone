@@ -412,15 +412,16 @@ export function buildZip(files: { name: string; data: ArrayBuffer }[]): ArrayBuf
 }
 
 /** Kit WAV: every slice back to back, in the loop's order — the kit as one
- *  standard 16-bit PCM WAV file (the reconstructed drum stem). Downloads
- *  itself as <stem>-kit.wav. */
-export function downloadKitWav(buffer: AudioBuffer, hits: Hit[], fileName: string): void {
+ *  standard PCM WAV file (the reconstructed drum stem; 16-bit on the free
+ *  path, 24-bit for the Studio unlock). Downloads itself as <stem>-kit.wav. */
+export function downloadKitWav(buffer: AudioBuffer, hits: Hit[], fileName: string, depth: 16 | 24 = 16): void {
   const rate = buffer.sampleRate;
   const channels = Math.min(2, buffer.numberOfChannels);
   const ordered = [...hits].sort((a, b) => a.startSample - b.startSample);
   let frames = 0;
   for (const h of ordered) frames += Math.max(1, h.endSample - h.startSample);
-  const bytes = frames * channels * 2;
+  const bytesPerSample = depth / 8;
+  const bytes = frames * channels * bytesPerSample;
   const out = new ArrayBuffer(44 + bytes);
   const view = new DataView(out);
   const writeStr = (off: number, s: string) => {
@@ -434,9 +435,9 @@ export function downloadKitWav(buffer: AudioBuffer, hits: Hit[], fileName: strin
   view.setUint16(20, 1, true);
   view.setUint16(22, channels, true);
   view.setUint32(24, rate, true);
-  view.setUint32(28, rate * channels * 2, true);
-  view.setUint16(32, channels * 2, true);
-  view.setUint16(34, 16, true);
+  view.setUint32(28, rate * channels * bytesPerSample, true);
+  view.setUint16(32, channels * bytesPerSample, true);
+  view.setUint16(34, depth, true);
   writeStr(36, "data");
   view.setUint32(40, bytes, true);
   const data: Float32Array[] = [];
@@ -449,8 +450,16 @@ export function downloadKitWav(buffer: AudioBuffer, hits: Hit[], fileName: strin
       for (let c = 0; c < channels; c++) {
         let v = data[c][i] ?? 0;
         v = v < -1 ? -1 : v > 1 ? 1 : v;
-        view.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7fff, true);
-        off += 2;
+        if (depth === 24) {
+          const val = Math.round(v * 0x7fffff);
+          view.setUint8(off, val & 0xff);
+          view.setUint8(off + 1, (val >> 8) & 0xff);
+          view.setUint8(off + 2, (val >> 16) & 0xff);
+          off += 3;
+        } else {
+          view.setInt16(off, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+          off += 2;
+        }
       }
     }
   }

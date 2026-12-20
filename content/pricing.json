@@ -1,0 +1,67 @@
+{
+  "title": "Pricing",
+  "description": "Drumkit Clone is free: slice any loop into a kit, audition it and export the full 16-bit WAV kit. One optional Studio unlock, $9 once, adds 24-bit WAV export.",
+  "h1": "Free to slice. One optional Studio unlock.",
+  "heroText": "The tool is free and stays free: bring a loop, slice it, audition every pad and export the complete kit — the ZIP of category-named 16-bit WAV one-shots and the 16-bit WAV kit stem — with no account and nothing uploaded. Studio is a single one-time purchase for engineers who master from the kit stem: it adds a 24-bit option to the WAV kit export.",
+  "plans": {
+    "free": {
+      "name": "Free",
+      "price": "$0",
+      "period": "forever",
+      "tagline": "Everything the tool does today",
+      "features": [
+        "Unlimited loops: WAV, MP3, FLAC, OGG",
+        "Transient slicing with sensitivity control",
+        "Pads, keyboard keys and the slice list",
+        "ZIP of category-named 16-bit WAV one-shots",
+        "16-bit WAV kit stem",
+        "No account, nothing uploaded"
+      ],
+      "cta": { "label": "Start slicing — it's free", "href": "/" }
+    },
+    "studio": {
+      "name": "Studio",
+      "price": "$9",
+      "period": "one-time",
+      "tagline": "For mastering from the kit stem",
+      "featured": true,
+      "features": [
+        "Everything in Free",
+        "24-bit WAV kit stem export",
+        "Bought once, kept on this browser",
+        "No subscription, no account needed"
+      ],
+      "cta": { "label": "Unlock Studio — $9 once", "href": "/api/pay/checkout?plan=studio" }
+    }
+  },
+  "compare": [
+    { "what": "Slice a loop into one-shots", "free": "Yes", "studio": "Yes" },
+    { "what": "ZIP of 16-bit WAV one-shots", "free": "Yes", "studio": "Yes" },
+    { "what": "16-bit WAV kit stem", "free": "Yes", "studio": "Yes" },
+    { "what": "24-bit WAV kit stem", "free": "Exports as 16-bit", "studio": "Yes" },
+    { "what": "Account required", "free": "No", "studio": "No" },
+    { "what": "Billing", "free": "None", "studio": "$9 once" }
+  ],
+  "faq": [
+    {
+      "q": "Is the tool really free?",
+      "a": "Yes. Slicing, pads and both 16-bit exports — the ZIP of one-shots and the kit stem — are free and unlimited. Studio only adds 24-bit depth to the kit stem."
+    },
+    {
+      "q": "What exactly does the $9 buy?",
+      "a": "A one-time Studio unlock for this browser: the WAV kit stem export gains a 24-bit option. It is not a subscription, and it does not change how the tool slices."
+    },
+    {
+      "q": "Do I need an account?",
+      "a": "No. Checkout and the unlock both work without one. Google sign-in is planned for carrying the unlock across devices; until it ships, the unlock lives in this browser."
+    },
+    {
+      "q": "Which payment methods work?",
+      "a": "Checkout runs on the payment provider's hosted page; you come back here and the unlock is granted as soon as your payment is confirmed. If a payment is still settling, reload this page in a moment."
+    },
+    {
+      "q": "What if a purchase does not unlock?",
+      "a": "Return to this page — it reads your unlock directly. If it still shows locked after your payment settled, contact us and we will make it right."
+    }
+  ]
+}
