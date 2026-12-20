@@ -10,7 +10,7 @@
       "period": "forever",
       "tagline": "Everything the tool does today",
       "features": [
-        "Unlimited loops: WAV, MP3, FLAC, OGG",
+        "Loop slicing with no set quota: WAV, MP3, FLAC, OGG",
         "Transient slicing with sensitivity control",
         "Pads, keyboard keys and the slice list",
         "ZIP of category-named 16-bit WAV one-shots",
@@ -45,7 +45,7 @@
   "faq": [
     {
       "q": "Is the tool really free?",
-      "a": "Yes. Slicing, pads and both 16-bit exports — the ZIP of one-shots and the kit stem — are free and unlimited. Studio only adds 24-bit depth to the kit stem."
+      "a": "Yes. Slicing, the pads and both 16-bit exports — the ZIP of one-shots and the kit stem — are all free to use, with no set quota on slicing. Studio only adds 24-bit depth to the kit stem."
     },
     {
       "q": "What exactly does the $9 buy?",

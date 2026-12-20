@@ -171,11 +171,11 @@
     {
       "id": "free-vs-studio",
       "title": "Free to slice. One optional Studio unlock.",
-      "body": "The tool is free and stays free: unlimited loops, the pads and keys, the ZIP of category-named 16-bit WAV one-shots and the 16-bit WAV kit stem. Studio is a single $9 purchase, no subscription, that adds a 24-bit option to the WAV kit stem export — for mastering from the stem.",
+      "body": "The tool is free and stays free: slice loops as much as you like, use the pads and keys, and download the ZIP of category-named 16-bit WAV one-shots and the 16-bit WAV kit stem. Studio is a single $9 purchase, no subscription, that adds a 24-bit option to the WAV kit stem.",
       "items": [
         {
           "title": "Free — $0 forever",
-          "body": "Everything the tool does today: unlimited WAV, MP3, FLAC and OGG loops, transient slicing with sensitivity control, the pad kit and both 16-bit exports. No account, nothing uploaded."
+          "body": "Everything the tool does today: WAV, MP3, FLAC and OGG loop slicing with no set quota, transient slicing with sensitivity control, the pad kit and both 16-bit exports. No account, nothing uploaded."
         },
         {
           "title": "Studio — $9 once",
