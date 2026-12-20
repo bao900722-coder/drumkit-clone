@@ -232,6 +232,8 @@ async function handleApi(request,env){
   await env.DB.prepare(`INSERT INTO shipsite_events(id,name,path,props,sid,created_at,occurred_at) VALUES(?,?,?,?,NULL,?,?)`).bind(newId('evt_'),name,path,JSON.stringify(props),date,date).run();
   return jsonResponse({ok:true});
 }
+import { handlePay, payFallback } from "./backend/pay.mjs";
+
 export default {
   async fetch(request, env, ctx) {
     if (env.SHIPSITE_ENVIRONMENT === "production" && env.NEXT_PUBLIC_SITE_URL) {
@@ -252,7 +254,13 @@ export default {
     // headers below. A GET on an API address is a visitor opening it: they
     // get a redirect to a page, never raw JSON or an error dump.
     let api = null;
-    try { api = await handleApi(request, env, ctx); }
+    // The site's payment backend (Studio unlock, plan/account reads). It
+    // answers before the asset layer like the contact/events backend above;
+    // a thrown payment call sends the visitor back to pricing with an honest
+    // state, never a raw error dump.
+    try { api = await handlePay(request, env); }
+    catch (error) { api = payFallback(request, error); }
+    try { api = api ?? await handleApi(request, env, ctx); }
     catch (error) {
       console.warn(`api-error: ${error?.message ?? error}`);
       api = jsonResponse({ error: "storage_unavailable" }, 503);

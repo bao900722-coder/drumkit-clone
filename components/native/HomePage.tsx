@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { NativeRouteProps } from "./registry";
 import { SitePage } from "../site/SiteChrome";
 import { HeroTool, Section, Points, Closing, Faq } from "../Layout";
+import PayAction from "./PayAction";
 import { uiStringsFor } from "../../lib/ui-strings";
 import KitSlicer from "./KitSlicer";
 
@@ -13,6 +14,12 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
       blocks.push(
         <Section key={s.id} id={s.id} title={s.title} lead={s.body} band={!!s.steps}>
           <Points ordered={!!s.steps} items={(s.steps ?? s.items ?? []).map(p => ({ title: p.title, text: p.body }))} />
+          {s.id === "free-vs-studio" && (
+            <div>
+              <PayAction href="/api/pay/checkout?plan=studio" label="Unlock Studio — $9 once" />
+              <a href="/pricing/">What Studio includes</a>
+            </div>
+          )}
           {s.id === "adjust-sensitivity" && <p className="hint">Guide updated <time dateTime="2026-12-18">December 18, 2026</time></p>}
           {s.id === "formats-and-privacy" && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
         </Section>
