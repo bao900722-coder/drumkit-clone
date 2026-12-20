@@ -20,7 +20,6 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
               <a href="/pricing/">What Studio includes</a>
             </div>
           )}
-          {s.id === "adjust-sensitivity" && <p className="hint">Guide updated <time dateTime="2026-12-18">December 18, 2026</time></p>}
           {s.id === "formats-and-privacy" && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
         </Section>
       );

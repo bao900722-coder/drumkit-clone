@@ -22,6 +22,55 @@
       "body": "Your file is read and processed entirely on your own device: the tool finds each drum hit by its transient, slices it into a one-shot, classifies it as kick, snare, hat or other, and lets you export the sorted kit as a WAV ZIP. Because the work happens on your device, a very long file takes longer on a slower machine or phone, and sorting is automatic rather than perfect — a busy break can land a hit on the wrong pad."
     },
     {
+      "id": "from-loop-to-kit",
+      "title": "From loop to kit, step by step",
+      "steps": [
+        {
+          "title": "Load your audio",
+          "body": "Select Choose file for your own drum loop, break or whole song — WAV, MP3, FLAC and OGG all work — or Try an example loop to follow along with the Casio MT-40 pattern used on the home page."
+        },
+        {
+          "title": "The loop becomes slices",
+          "body": "Transient detection marks every kick, snare and hat it hears in the pattern and turns each into its own one-shot."
+        },
+        {
+          "title": "Slices sorted into a kit",
+          "body": "Each slice is classified and lands on its pad — Kick, Snare, Hats or Other — ready to tap. The tool reads the loop's tempo off the hits and shows it as an estimate, never as a fact."
+        },
+        {
+          "title": "Play the kit on the pads",
+          "body": "Tap the twelve sampler pads or play them from your computer keyboard — kick on Space and B, snare on S and K, hats in a row on the right — no MIDI gear needed. Any pad's key can be remapped from its own badge."
+        },
+        {
+          "title": "Audition before you export",
+          "body": "Tap the first Kick pad, listen for the initial thump and let it fade, then tap again to hear that one shot without the rest of the pattern. Under All slices, play the first few hits in order and listen for a second strike inside one slice or a slice that starts halfway through a fading sound."
+        },
+        {
+          "title": "Export the WAV kit",
+          "body": "Select Export kit to save a ZIP of 16-bit WAV one-shots, named after your file, then unpack it and drag the WAV files into your DAW's drum rack — Ableton's Drum Rack, FL Studio's FPC, Logic's Sampler and Maschine all take them the same way. Nothing was uploaded, so come back, move the sensitivity a notch and export again whenever a pad needs it."
+        }
+      ]
+    },
+    {
+      "id": "tuning-sensitivity",
+      "title": "When a slice lands wrong",
+      "body": "If two hits landed on one pad, or a slice starts mid-sound, adjust before you export: open More options and move Transient sensitivity one notch at a time.",
+      "items": [
+        {
+          "title": "Missed hit? Raise it.",
+          "body": "A soft hit after a loud one can go undetected. A higher setting can give that second hit its own pad."
+        },
+        {
+          "title": "Cut too fine? Lower it.",
+          "body": "If the next slice sounds like the end of the previous hit, a lower setting can keep the two pieces together."
+        },
+        {
+          "title": "Compare the same opening beats",
+          "body": "The kit updates automatically when you stop moving the slider. Use Slice again to repeat the cut at the current setting. Replay the opening of All slices and listen for one clear strike per slice, with its tail intact."
+        }
+      ]
+    },
+    {
       "id": "what-it-does-not-do",
       "title": "What it does not do",
       "body": "By choice, the site has no accounts, no uploads, no paid plans and no collection of your audio. It is not a sample-pack download site and it is not a drum synthesizer; it only turns the material you bring into a kit."
