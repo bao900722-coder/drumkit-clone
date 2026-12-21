@@ -19,7 +19,7 @@
     {
       "id": "original-loop-inputs",
       "title": "Original loop and input formats",
-      "body": "To extract one shots from a loop, start from a short, clean recording: your own drum loop, break or whole song works the same way — WAV, MP3, FLAC and OGG are all accepted, and nothing is uploaded.",
+      "body": "To extract one shots from a loop, start from a short, clean recording: your own drum loop, break or whole song works the same way.",
       "items": [
         {
           "title": "What to bring",
@@ -28,6 +28,25 @@
         {
           "title": "How to load it",
           "body": "Select Choose file to use your own audio, or Try an example loop to follow along with the same Casio MT-40 pattern."
+        }
+      ]
+    },
+    {
+      "id": "casio-example-walkthrough",
+      "title": "Try the Casio MT-40 loop, step by step",
+      "body": "Follow the included Casio MT-40 drum-pattern example through the same browser-local workflow as your own audio.",
+      "items": [
+        {
+          "title": "1. Load",
+          "body": "Select Try an example loop. The credited Casio MT-40 pattern loads and slicing starts automatically."
+        },
+        {
+          "title": "2. Slice and play",
+          "body": "When the kit is ready, tap a Kick, Snare or Hat pad to hear its slice; tap it again to stop. The All slices list also lets you audition each result."
+        },
+        {
+          "title": "3. Export",
+          "body": "Choose Export kit WAV for a combined kit WAV, or Export kit ZIP for category-named WAV one-shots. Audio processing and playback stay in your browser."
         }
       ]
     },
@@ -43,25 +62,21 @@
         {
           "title": "Out",
           "body": "A ZIP of 16-bit WAV one-shots, named by category (kick-01.wav, snare-01.wav, hat-01.wav) so kick, snare and hat files are easy to find."
-        },
-        {
-          "title": "Privacy",
-          "body": "Processing happens locally on your device. The site stores nothing."
         }
       ]
     },
     {
       "id": "free-vs-studio",
       "title": "Free to slice. One optional Studio unlock.",
-      "body": "The tool is free and stays free: slice loops as much as you like, use the pads and keys, and download the ZIP of category-named 16-bit WAV one-shots and the 16-bit WAV kit stem. Studio is a one-time purchase, no subscription, that adds a 24-bit option to the WAV kit stem.",
+      "body": "The tool is free and stays free: slice loops as much as you like, use the pads and keys, and download both 16-bit exports. Studio is $9 once — no subscription — and adds a 24-bit option to the WAV kit stem.",
       "items": [
         {
           "title": "Free — $0 forever",
-          "body": "Everything the tool does today: WAV, MP3, FLAC and OGG loop slicing with no set quota, transient slicing with sensitivity control, the pad kit and both 16-bit exports. No account, nothing uploaded."
+          "body": "Everything the tool does today: loop slicing with no set quota, transient slicing with sensitivity control, the pad kit and both 16-bit exports."
         },
         {
           "title": "Studio — $9 once",
-          "body": "Everything in Free plus a 24-bit WAV kit stem export. Bought once, kept on this browser; no subscription, no account needed."
+          "body": "Everything in Free plus a 24-bit WAV kit stem export. Kept on this browser; no account needed."
         }
       ]
     },

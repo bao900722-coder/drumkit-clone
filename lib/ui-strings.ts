@@ -130,7 +130,7 @@ const en: UiStrings = {
   exportDepth: "Export depth",
   depth16: "16-bit",
   depth24: "24-bit Studio",
-  studioGate: "24-bit WAV is the Studio unlock — one $9 purchase, yours forever. The free path keeps exporting 16-bit.",
+  studioGate: "24-bit WAV is the Studio unlock — $9 once, yours forever. The free path keeps exporting 16-bit.",
   studioUnlockCta: "Unlock 24-bit export — $9 once",
   studioUnlocked: "Studio unlocked — 24-bit WAV is yours.",
   slicesTitle: "All slices",
