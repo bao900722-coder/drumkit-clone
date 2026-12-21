@@ -32,6 +32,25 @@
       ]
     },
     {
+      "id": "casio-example-walkthrough",
+      "title": "Try the Casio MT-40 loop, step by step",
+      "body": "Follow the included Casio MT-40 drum-pattern example through the same browser-local workflow as your own audio.",
+      "items": [
+        {
+          "title": "1. Load",
+          "body": "Select Try an example loop. The credited Casio MT-40 pattern loads and slicing starts automatically."
+        },
+        {
+          "title": "2. Slice and play",
+          "body": "When the kit is ready, tap a Kick, Snare or Hat pad to hear its slice; tap it again to stop. The All slices list also lets you audition each result."
+        },
+        {
+          "title": "3. Export",
+          "body": "Choose Export kit WAV for a combined kit WAV, or Export kit ZIP for category-named WAV one-shots. Audio processing and playback stay in your browser."
+        }
+      ]
+    },
+    {
       "id": "formats-and-privacy",
       "title": "Formats and where your file goes",
       "body": "There is no account, no upload and no copy of your audio kept anywhere: the slicing, sorting and playback all happen on your device, using the same browser sound standard that powers browser drum machines and sequencers [MDN, the official web standards documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).",
