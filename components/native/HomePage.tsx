@@ -12,7 +12,7 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
   for (const s of content.sections) {
     if (s.items || s.steps) {
       blocks.push(
-        <Section key={s.id} id={s.id} title={s.title} lead={s.body} band={!!s.steps}>
+        <Section key={s.id} id={s.id === "casio-example-walkthrough" ? "how-it-works" : s.id} title={s.title} lead={s.body} band={!!s.steps}>
           <Points ordered={!!s.steps} items={(s.steps ?? s.items ?? []).map(p => ({ title: p.title, text: p.body }))} />
           {s.id === "free-vs-studio" && (
             <div>
