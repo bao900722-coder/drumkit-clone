@@ -17,73 +17,93 @@
   ],
   "sections": [
     {
-      "id": "original-loop-inputs",
-      "title": "Original loop and input formats",
       "body": "To extract one shots from a loop, start from a short, clean recording: your own drum loop, break or whole song works the same way.",
+      "id": "original-loop-inputs",
       "items": [
         {
-          "title": "What to bring",
-          "body": "A short, clean drum loop gives the clearest slices; a whole song also works and just takes longer."
+          "body": "A short, clean drum loop gives the clearest slices; a whole song also works and just takes longer.",
+          "title": "What to bring"
         },
         {
-          "title": "How to load it",
-          "body": "Select Choose file to use your own audio, or Try an example loop to follow along with the same Casio MT-40 pattern."
+          "body": "Select Choose file to use your own audio, or Try an example loop to follow along with the same Casio MT-40 pattern.",
+          "title": "How to load it"
         }
-      ]
+      ],
+      "title": "Original loop and input formats"
     },
     {
-      "id": "casio-example-walkthrough",
-      "title": "Try the Casio MT-40 loop, step by step",
       "body": "Follow the included Casio MT-40 drum-pattern example through the same browser-local workflow as your own audio.",
+      "id": "casio-example-walkthrough",
       "items": [
         {
-          "title": "1. Load",
-          "body": "Select Try an example loop. The credited Casio MT-40 pattern loads and slicing starts automatically."
+          "body": "Select Try an example loop. The credited Casio MT-40 pattern loads and slicing starts automatically.",
+          "title": "1. Load"
         },
         {
-          "title": "2. Slice and play",
-          "body": "When the kit is ready, tap a Kick, Snare or Hat pad to hear its slice; tap it again to stop. The All slices list also lets you audition each result."
+          "body": "When the kit is ready, tap a Kick, Snare or Hat pad to hear its slice; tap it again to stop. The All slices list also lets you audition each result.",
+          "title": "2. Slice and play"
         },
         {
-          "title": "3. Export",
-          "body": "Choose Export kit WAV for a combined kit WAV, or Export kit ZIP for category-named WAV one-shots. Audio processing and playback stay in your browser."
+          "body": "Choose Export kit WAV for a combined kit WAV, or Export kit ZIP for category-named WAV one-shots. Audio processing and playback stay in your browser.",
+          "title": "3. Export"
         }
-      ]
+      ],
+      "title": "Try the Casio MT-40 loop, step by step"
     },
     {
-      "id": "formats-and-privacy",
-      "title": "Formats and where your file goes",
       "body": "There is no account, no upload and no copy of your audio kept anywhere: the slicing, sorting and playback all happen on your device, using the same browser sound standard that powers browser drum machines and sequencers [MDN, the official web standards documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).",
+      "id": "formats-and-privacy",
       "items": [
         {
-          "title": "In",
-          "body": "Your drum loop, break or song — WAV, MP3, FLAC, OGG and anything else your browser can decode."
+          "body": "Your drum loop, break or song — WAV, MP3, FLAC, OGG and anything else your browser can decode.",
+          "title": "In"
         },
         {
-          "title": "Out",
-          "body": "A ZIP of 16-bit WAV one-shots, named by category (kick-01.wav, snare-01.wav, hat-01.wav) so kick, snare and hat files are easy to find."
+          "body": "A ZIP of 16-bit WAV one-shots, named by category (kick-01.wav, snare-01.wav, hat-01.wav) so kick, snare and hat files are easy to find.",
+          "title": "Out"
         }
-      ]
+      ],
+      "title": "Formats and where your file goes"
     },
     {
-      "id": "free-vs-studio",
-      "title": "Free to slice. One optional Studio unlock.",
+      "body": "Drumkit Clone is a free browser tool, not a download: there is no installer, no account and nothing to pay for. The files you can download are the results of your own audio — after slicing, Export kit ZIP saves a ZIP of category-named 16-bit WAV one-shots to your device, and Export kit WAV saves the combined 16-bit kit stem. So a drumkit clone free download really means: open the page, drop in a loop, and download the kit it builds from it.",
+      "id": "free-download-explained",
+      "items": [
+        {
+          "body": "Nothing to install and no sign-up: open the page and use the tool straight away, on desktop or in a current mobile browser.",
+          "title": "No installer, no account"
+        },
+        {
+          "body": "The ZIP and WAV files are generated from your loop on your device, named kick-01.wav, snare-01.wav, hat-01.wav and so on, ready to drop into any DAW drum rack.",
+          "title": "The downloads are your kit"
+        },
+        {
+          "body": "Your audio never leaves your browser, so the files you download contain only what you dropped in.",
+          "title": "Free and private"
+        }
+      ],
+      "title": "Free download: what it means here"
+    },
+    {
       "body": "The tool is free and stays free: slice loops as much as you like, use the pads and keys, and download both 16-bit exports. Studio is $9 once — no subscription — and adds a 24-bit option to the WAV kit stem.",
+      "id": "free-vs-studio",
       "items": [
         {
-          "title": "Free — $0 forever",
-          "body": "Everything the tool does today: loop slicing with no set quota, transient slicing with sensitivity control, the pad kit and both 16-bit exports."
+          "body": "Everything the tool does today: loop slicing with no set quota, transient slicing with sensitivity control, the pad kit and both 16-bit exports.",
+          "title": "Free — $0 forever"
         },
         {
-          "title": "Studio — $9 once",
-          "body": "Everything in Free plus a 24-bit WAV kit stem export. Kept on this browser; no account needed."
+          "body": "Everything in Free plus a 24-bit WAV kit stem export. Kept on this browser; no account needed.",
+          "title": "Studio — $9 once"
         }
-      ]
+      ],
+      "title": "Free to slice. One optional Studio unlock."
     },
     {
+      "body": "Your loop is waiting: drop it in above and play the kit it hands back.",
       "id": "get-the-kit",
-      "title": "Build your kit",
-      "body": "Your loop is waiting: drop it in above and play the kit it hands back."
+      "items": [],
+      "title": "Build your kit"
     }
   ],
   "faq": [
