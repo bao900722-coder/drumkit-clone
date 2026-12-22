@@ -33,11 +33,22 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   );
 }
 
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+/** "2026-12-22" → "December 22, 2026", formatted by hand so the static
+ *  export and the client never disagree on a locale. */
+function formatLastModified(iso: string): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+
 /** The footer: one column per config.footerGroups group, the footerNote as the
- *  small print under them. */
-export function SiteFooter({ config }: { config: SiteConfig }) {
+ *  small print under them. `updated` (the route's lastModified from
+ *  site-config) shows the page's own last-updated date visibly. */
+export function SiteFooter({ config, updated }: { config: SiteConfig; updated?: string }) {
   return (
-    <Footer smallprint={<>{config.footerNote} <a href={`mailto:${contactEmail}`}>{contactEmail}</a></>}>
+    <Footer smallprint={<>{config.footerNote} <a href={`mailto:${contactEmail}`}>{contactEmail}</a>{updated ? <span data-last-updated=""> · Last updated {formatLastModified(updated)}</span> : null}</>}>
       {(config.footerGroups ?? []).map((group) => (
         <div key={group.title}>
           <h3>{group.title}</h3>
@@ -61,7 +72,7 @@ export function SitePage({ route, config, children }: { route: Route; config: Si
       <a className="ss-skip" href="#main">{t.skipToContent}</a>
       <SiteHeader config={config} />
       <main id="main">{children}</main>
-      <SiteFooter config={config} />
+      <SiteFooter config={config} updated={route.lastModified} />
     </>
   );
 }
