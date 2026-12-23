@@ -6,6 +6,7 @@ import type { PageContent } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import AboutPage from "./AboutPage";
+import DrumkitClonePluginPage from "./DrumkitClonePluginPage";
 import ContactPage from "./ContactPage";
 import CookiesPage from "./CookiesPage";
 import PrivacyPage from "./PrivacyPage";
@@ -25,6 +26,7 @@ export type NativeRouteProps = {
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/": HomePage,
   "/about/": AboutPage,
+  "/drumkit-clone-plugin/": DrumkitClonePluginPage,
   "/contact/": ContactPage,
   "/cookies/": CookiesPage,
   "/privacy/": PrivacyPage,

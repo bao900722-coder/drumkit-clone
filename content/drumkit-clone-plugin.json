@@ -1,0 +1,109 @@
+{
+  "title": "Drumkit Clone Plugin: Honest Answer + Browser Alternative",
+  "description": "There is no drumkit clone plugin to install. Get the honest answer, then slice a loop into a kit in your browser with the free tool and load it into any DAW.",
+  "h1": "Looking for a Drumkit Clone Plugin? Here's the Honest Answer",
+  "heroText": "There is no plug-in to download here. The free tool on the home page slices a drum loop into kick, snare and hat pads entirely in your browser — the walkthrough below uses it, step by step.",
+  "ctas": [
+    {
+      "label": "Open the browser tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-honest-answer",
+      "title": "The honest answer",
+      "body": "If you searched for a drum kit clone plugin, here is the straight answer: no installable drumkit clone plugin exists on this site, and nothing here downloads as a VST, AU or any other plug-in format you could load into your DAW's plug-in folder. Drumkit Clone is not a plug-in product. It is a free browser tool with one job: you give it a drum loop, a break or a whole song, and it slices the audio into individual drum hits, sorts them into kick, snare and hat one-shots, and exports them as WAV files your DAW can play. There is no installer, no paid tier, no account and no affiliation with any plug-in maker — the site is exactly what its home page shows."
+    },
+    {
+      "id": "the-browser-alternative",
+      "title": "The working alternative",
+      "body": "The good news is that a plug-in was never the only way to get this done. The browser tool on the home page takes a loop from load to playable kit in one screen: transient detection finds each hit, the hits land on Kick, Snare and Hat pads you can tap immediately, and the export gives you files that drop straight into any sampler. You can follow the whole route in a minute using the worked example below — no install, no sign-up, no settings to configure before you hear results."
+    },
+    {
+      "id": "slice-a-loop-in-the-browser",
+      "title": "Slice a loop into a kit: the worked example",
+      "body": "The fastest way to understand the tool is to run it on the example that ships with it — a credited Casio MT-40 pattern released under a CC license, so you can follow along without digging up a file of your own. Every step below is what actually happens on the home page, in order.",
+      "items": [
+        {
+          "title": "Load the example loop",
+          "body": "Open the tool and select Try an example loop. The MT-40 pattern loads and slicing starts automatically the moment the audio is ready — you do not choose a sensitivity, set a tempo or press a slice button first. Within seconds the loop is cut into one-shots."
+        },
+        {
+          "title": "Audition the slices on the pads",
+          "body": "The slices are classified as they are made and land on the Kick, Snare and Hat pads. Tap each pad and listen to the individual hit on its own, out of the pattern. You are checking two things: that the thump, snap or tick you hear matches the pad it landed on, and that the hit is complete, with its tail intact rather than chopped short."
+        },
+        {
+          "title": "Check the All slices list",
+          "body": "Under All slices, play the first few hits in order. This is where two common slicing faults show up: a second strike inside one slice (two hits merged into one one-shot) and a slice that starts halfway through the previous hit's fade. Either one means the cut needs one adjustment."
+        },
+        {
+          "title": "Fix a wrong cut before exporting",
+          "body": "Open More options and move Transient sensitivity one notch at a time: raise it if a soft hit after a loud one went undetected, lower it if slices are cutting too fine. The kit updates when you stop moving the slider, and Slice again repeats the cut at the current setting. Replay the same opening beats in All slices and listen for one clear strike per slice before you export."
+        }
+      ]
+    },
+    {
+      "id": "what-you-export",
+      "title": "What you get when you export",
+      "body": "Two export buttons cover both ways you might want the kit. Export kit ZIP produces 16-bit WAV one-shots named by category — kick-01.wav, snare-01.wav, hat-01.wav and so on — so a full kit unpacks as a set of clearly labelled files rather than a pile of anonymous slices. Export kit WAV gives you the whole kit combined into a single WAV file instead. Either way, the processing stays local in your browser: the audio is never uploaded, and you never create an account to get the files."
+    },
+    {
+      "id": "load-the-kit-into-your-daw",
+      "title": "Load the kit into your DAW",
+      "body": "This is the step a plug-in would have handled for you, and it is shorter than it sounds. Because the export is a set of category-named WAV one-shots, any sampler your DAW already ships with can play them — you are loading ordinary audio files, not installing software. Unpack the ZIP, then follow the route your DAW uses.",
+      "items": [
+        {
+          "title": "Open a sampler or drum rack",
+          "body": "Create an instrument track and load your DAW's stock sampler: Drum Rack in Ableton Live, FPC in FL Studio, the Sampler in Logic Pro, a Group with samplers in Maschine, or whatever equivalent your host offers. Every one of them takes plain WAV files the same way, so the exported kit behaves identically wherever it lands."
+        },
+        {
+          "title": "Drag the files onto pads",
+          "body": "Open the folder you unpacked and drag the one-shots onto the sampler's pads or slots. The category naming does the organising for you: all the kicks sit together as kick-01, kick-02 and so on, followed by the snares, then the hats, so you can drop them onto the rack in order without listening to each file to guess what it is. Put the kicks on the lowest pads, snares above them, hats above those — the layout you already play."
+        },
+        {
+          "title": "Map them to MIDI pads",
+          "body": "Most samplers auto-map a loaded rack across a chromatic range of notes, which means your MIDI pad controller or your DAW's computer-keyboard layout already reaches every one-shot. If your controller sends standard note messages, hitting a pad triggers the file on the corresponding rack slot. Where the auto-mapping scatters the kit, drag the samples to the pad notes you prefer — the rack is yours to arrange."
+        },
+        {
+          "title": "Play, record and tune",
+          "body": "Hit the pads in time and record the part as MIDI. From here the kit is ordinary DAW material: you can tune a kick down for a heavier floor, shorten a hat's decay, layer your own snare under the sampled one, or process the whole rack with your usual bus chain. Recutting the source loop at a different sensitivity in the browser and re-exporting swaps in fresh one-shots without touching the rack."
+        }
+      ]
+    },
+    {
+      "id": "plugin-vs-browser-tool",
+      "title": "A plugin vs this browser tool",
+      "body": "If a drum kit clone plugin existed, what would actually be different? Honest comparison on the three things that matter for this job:",
+      "items": [
+        {
+          "title": "Installation",
+          "body": "A plug-in means an installer, the right format for your host and system, a plug-in folder rescan, and keeping versions matched over time. The browser tool has none of that: open the page and work, on any machine with a browser, and the same page serves every DAW and operating system."
+        },
+        {
+          "title": "Where the audio is processed",
+          "body": "A plug-in runs on your machine inside the host. This tool runs on your machine inside the browser tab. In both cases the sound never leaves your computer — the difference is where the code lives, not where the audio goes."
+        },
+        {
+          "title": "What actually differs for the job",
+          "body": "For turning a loop into a playable kit, almost nothing. The end product in both cases is one-shots played from your DAW's own sampler, and this tool's export is built to make that handoff direct. A plug-in would save you loading files into the rack; the browser route costs you that one drag-and-drop and gives up nothing else in the result."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is there a drumkit clone VST or AU version?",
+      "answer": "No. The drumkit clone VST you may have seen in search suggestions does not exist — the tool is built only as a browser page, and there is no plug-in build of it in any format. The way its output reaches your DAW is the exported WAV files, which any sampler loads."
+    },
+    {
+      "question": "Does it work offline in the browser?",
+      "answer": "All the processing happens on your own machine, but the tool is a web page, not an installable offline app: open the site first and keep the tab open while you slice and export."
+    },
+    {
+      "question": "Why a browser tool instead of a plugin?",
+      "answer": "Because it keeps the one job friction-free: nothing to install on any system, one page that works the same no matter which DAW you use, and an export of category-named WAVs that any sampler takes directly. For a task this small, a browser tab is the shorter road than a plug-in installer."
+    }
+  ]
+}

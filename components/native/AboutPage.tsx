@@ -15,5 +15,7 @@ export default function AboutPage({content,config,route}:NativeRouteProps){
       {(s.items||s.steps)&&<Points ordered={!!s.steps} items={(s.steps??s.items??[]).map(p=>({title:p.title,text:p.body}))}/>}
     </Section>)}
 
+    <p className="hint">Wondering whether Drumkit Clone comes as a plug-in? <a href="/drumkit-clone-plugin/">Read the honest answer</a>.</p>
+
   </SitePage>;
 }

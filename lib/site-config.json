@@ -210,12 +210,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-18"
+    },
+    {
+      "path": "/drumkit-clone-plugin/",
+      "contentKey": "drumkit-clone-plugin",
+      "role": "guide",
+      "title": "Drumkit Clone Plugin: Honest Answer + Browser Alternative",
+      "description": "There is no drumkit clone plugin to install. Get the honest answer, then slice a loop into a kit in your browser with the free tool and load it into any DAW.",
+      "index": true,
+      "navLabel": "Plugin",
+      "lastModified": "2026-12-23",
+      "canonical": "/drumkit-clone-plugin/"
     }
   ],
   "nav": [
     {
       "label": "Drumkit Clone",
       "href": "/"
+    },
+    {
+      "label": "Plugin",
+      "href": "/drumkit-clone-plugin/"
     },
     {
       "label": "About",
@@ -708,6 +723,10 @@
         {
           "label": "Drumkit Clone",
           "href": "/"
+        },
+        {
+          "label": "Plugin",
+          "href": "/drumkit-clone-plugin/"
         },
         {
           "label": "About",
