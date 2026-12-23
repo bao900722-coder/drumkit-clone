@@ -14,6 +14,12 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
       blocks.push(
         <Section key={s.id} id={s.id === "casio-example-walkthrough" ? "how-it-works" : s.id} title={s.title} lead={s.body} band={!!s.steps}>
           {s.id !== "formats-and-privacy" && <Points ordered={!!s.steps} items={(s.steps ?? s.items ?? []).map(p => ({ title: p.title, text: p.body }))} />}
+          {s.id === "original-loop-inputs" && (
+            <figure className="ss-figure">
+              <img src="/images/studio-moment.png" alt="Diagram of a drum loop sliced at its transients: the slices, colour-coded kick, snare and hat, drop onto a four-by-four pad grid" width={800} height={450} loading="lazy" />
+              <figcaption>The whole idea in one picture: a loop is sliced at its transients and every one-shot lands on a playable pad — kick, snare and hat colour-coded.</figcaption>
+            </figure>
+          )}
           {s.id === "casio-example-walkthrough" && (
             <figure className="ss-figure">
               <svg viewBox="0 0 720 128" role="img" aria-label="How the tool works: your drum loop goes in, transient detection cuts one-shot slices, the slices land on pads, and you export the kit as WAV files">

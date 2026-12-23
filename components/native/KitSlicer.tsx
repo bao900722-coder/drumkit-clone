@@ -646,7 +646,8 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           <div className="ss-resulton" data-tool-output="" aria-live="polite">
             <p className="hint">{summary}</p>
             <p className="ss-bpm">{bpmLine}</p>
-          <p className="hint ss-slices-title">{t.slicesTitle}</p>
+          <details className="ss-slices-fold">
+            <summary className="hint ss-slices-title">{t.slicesTitle}</summary>
             <ul className="ss-slices">
               {(kit?.hits ?? []).map((hit, i) => {
                 const name = hitName(hit);
@@ -672,10 +673,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                 );
               })}
             </ul>
-            <p className="ss-more-actions">
-              <button type="button" className="ss-quiet" onClick={() => fileRef.current?.click()}>{t.addAudio}</button>
-              <span className="hint">{t.addAudioHint}</span>
-            </p>
+          </details>
           </div>
           <div className="ss-tool-foot ss-export-foot">
             <div className="ss-export-buttons">
