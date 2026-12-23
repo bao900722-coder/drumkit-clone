@@ -32,7 +32,7 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
       blocks.push(
         <Section key={s.id + "-questions"} title={t.questions} band>
           <Faq items={content.faq ?? []} />
-          <p className="hint">Looking for a drumkit clone plugin to install? <a href="/drumkit-clone-plugin/">Read the honest answer</a>.</p>
+          <p className="hint">Looking for a drumkit clone plugin to install? Read the honest answer about <a href="/drumkit-clone-plugin/">drumkit clone plugin</a>.</p>
         </Section>
       );
       blocks.push(
