@@ -13,14 +13,57 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
     if (s.items?.length || s.steps?.length) {
       blocks.push(
         <Section key={s.id} id={s.id === "casio-example-walkthrough" ? "how-it-works" : s.id} title={s.title} lead={s.body} band={!!s.steps}>
-          <Points ordered={!!s.steps} items={(s.steps ?? s.items ?? []).map(p => ({ title: p.title, text: p.body }))} />
+          {s.id !== "formats-and-privacy" && <Points ordered={!!s.steps} items={(s.steps ?? s.items ?? []).map(p => ({ title: p.title, text: p.body }))} />}
+          {s.id === "casio-example-walkthrough" && (
+            <figure className="ss-figure">
+              <svg viewBox="0 0 720 128" role="img" aria-label="How the tool works: your drum loop goes in, transient detection cuts one-shot slices, the slices land on pads, and you export the kit as WAV files">
+                <g fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.85">
+                  <rect x="6" y="30" width="156" height="68" rx="10" />
+                  <rect x="198" y="30" width="156" height="68" rx="10" />
+                  <rect x="390" y="30" width="156" height="68" rx="10" />
+                  <rect x="582" y="30" width="132" height="68" rx="10" />
+                  <path d="M166 64 h26" />
+                  <path d="M188 60 l6 4 -6 4" />
+                  <path d="M358 64 h26" />
+                  <path d="M380 60 l6 4 -6 4" />
+                  <path d="M550 64 h26" />
+                  <path d="M572 60 l6 4 -6 4" />
+                </g>
+                <g fill="currentColor" textAnchor="middle" fontFamily="inherit">
+                  <text x="84" y="57" fontSize="14">Your drum loop</text>
+                  <text x="84" y="79" fontSize="11" opacity="0.7">WAV · MP3 · FLAC · OGG</text>
+                  <text x="276" y="57" fontSize="14">Transient slices</text>
+                  <text x="276" y="79" fontSize="11" opacity="0.7">one one-shot per hit</text>
+                  <text x="468" y="57" fontSize="14">Pads</text>
+                  <text x="468" y="79" fontSize="11" opacity="0.7">kick · snare · hats · other</text>
+                  <text x="648" y="57" fontSize="14">WAV kit (ZIP)</text>
+                  <text x="648" y="79" fontSize="11" opacity="0.7">kick-01.wav …</text>
+                </g>
+              </svg>
+              <figcaption>From loop to kit: the browser runs the beat slicing, the pads let you audition every slice, and the WAV export hands the kit back as files.</figcaption>
+            </figure>
+          )}
           {s.id === "free-vs-studio" && (
             <div>
               <PayAction href="/api/pay/checkout?plan=studio" label="Unlock Studio — $9 once" />
               <a href="/pricing/">What Studio includes</a>
             </div>
           )}
-          {s.id === "formats-and-privacy" && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
+          {s.id === "formats-and-privacy" && (
+            <>
+              <a href={content.ctas[1].href}>{content.ctas[1].label}</a>
+              <div className="ss-scroll">
+                <table>
+                  <thead>
+                    <tr><th scope="col">{s.items?.[0]?.title}</th><th scope="col">{s.items?.[1]?.title}</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>{s.items?.[0]?.body}</td><td>{s.items?.[1]?.body}</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </>
+          )}
         </Section>
       );
     } else if (s.items || s.steps) {

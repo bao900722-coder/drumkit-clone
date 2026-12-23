@@ -85,6 +85,14 @@
 }
 
 /* base */
+/* Prose measure: the finding set body copy to 45–75 characters a line; the kit's
+   80ch defaults ran ~89 on the flow line and the 880px lead ran ~105, so the
+   site narrows both tokens here (the look is the site's; the geometry stays
+   frame.css's, this only re-values its two width tokens). */
+:root {
+  --ss-measure: 66ch;
+  --ss-lead: 65ch;
+}
 html { background: var(--background); color-scheme: dark; }
 body {
   background: var(--background);
@@ -334,6 +342,11 @@ input[type="range"]::-moz-range-thumb {
 
 /* figures (the pipeline drawing on About) */
 .ss-figure { margin: 0; }
+.ss-figure img {
+  inline-size: 100%;
+  height: auto;
+  border-radius: 12px;
+}
 .ss-figure svg {
   display: block; inline-size: 100%; block-size: auto;
   background: var(--surface-alt); border: 1px solid var(--line);
