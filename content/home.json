@@ -17,7 +17,7 @@
   ],
   "sections": [
     {
-      "body": "To extract one shots from a loop, start from a short, clean recording: your own drum loop, break or whole song works the same way.",
+      "body": "To extract one shots from a loop, start from a short, clean recording: your own drum loop, a break chop from a classic breakbeat, or a whole song works the same way.",
       "id": "original-loop-inputs",
       "items": [
         {
@@ -32,7 +32,7 @@
       "title": "Original loop and input formats"
     },
     {
-      "body": "Follow the included Casio MT-40 drum-pattern example through the same browser-local workflow as your own audio.",
+      "body": "Follow the included Casio MT-40 drum-pattern example through the same browser-local beat slicing workflow as your own audio.",
       "id": "casio-example-walkthrough",
       "items": [
         {
@@ -66,7 +66,7 @@
       "title": "Formats and where your file goes"
     },
     {
-      "body": "Drumkit Clone is a free browser tool, not a download: there is no installer, no account and nothing to pay for. The files you can download are the results of your own audio — after slicing, Export kit ZIP saves a ZIP of category-named 16-bit WAV one-shots to your device, and Export kit WAV saves the combined 16-bit kit stem. So a drumkit clone free download really means: open the page, drop in a loop, and download the kit it builds from it.",
+      "body": "Drumkit Clone is a free browser tool, not a download: there is no installer, no account and nothing to pay for. The files you can download are the results of your own audio — after slicing, Export kit ZIP saves a ZIP of category-named 16-bit WAV one-shots to your device, and Export kit WAV saves the combined 16-bit kit stem. There is no bundled sample pack to grab: the WAV export is always the kit built from your own loop. So a drumkit clone free download really means: open the page, drop in a loop, and download the kit it builds from it.",
       "id": "free-download-explained",
       "items": [
         {
@@ -74,7 +74,7 @@
           "title": "No installer, no account"
         },
         {
-          "body": "The ZIP and WAV files are generated from your loop on your device, named kick-01.wav, snare-01.wav, hat-01.wav and so on, ready to drop into any DAW drum rack.",
+          "body": "The ZIP and WAV files are generated from your loop on your device, named kick-01.wav, snare-01.wav, hat-01.wav and so on, ready to drop into any DAW drum rack or a sample pack you are building.",
           "title": "The downloads are your kit"
         },
         {

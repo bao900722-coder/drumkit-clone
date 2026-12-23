@@ -15,6 +15,7 @@ export type UiStrings = {
   formatHint: string;
   changeFile: string;
   addAudio: string;
+  addAudioHint: string;
   sliceTransients: string;
   sliceAgain: string;
   slicing: string;
@@ -58,6 +59,8 @@ export type UiStrings = {
   padPlay: string;
   padStop: string;
   keySet: string;
+  keysShow: string;
+  keysHide: string;
   keyPrompt: string;
   // stages
   stageDecoding: string;
@@ -98,6 +101,7 @@ const en: UiStrings = {
   formatHint: "WAV · MP3 · FLAC · OGG — nothing is uploaded",
   changeFile: "Change file",
   addAudio: "Add audio",
+  addAudioHint: "Load a different loop — the kit is rebuilt",
   sliceTransients: "Slice transients",
   sliceAgain: "Slice again",
   slicing: "Slicing…",
@@ -139,6 +143,8 @@ const en: UiStrings = {
   padPlay: "Play {name}",
   padStop: "Stop {name}",
   keySet: "Change the keyboard key for {name}",
+  keysShow: "Remap keyboard keys",
+  keysHide: "Hide key remapping",
   keyPrompt: "…",
   stageDecoding: "Decoding audio…",
   stageFinding: "Finding hits…",

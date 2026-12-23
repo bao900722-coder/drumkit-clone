@@ -19,12 +19,12 @@
     {
       "id": "the-browser-alternative",
       "title": "The working alternative",
-      "body": "The good news is that a plug-in was never the only way to get this done. The browser tool on the home page takes a loop from load to playable kit in one screen: transient detection finds each hit, the hits land on Kick, Snare and Hat pads you can tap immediately, and the export gives you files that drop straight into any sampler. You can follow the whole route in a minute using the worked example below — no install, no sign-up, no settings to configure before you hear results."
+      "body": "The good news is that a plug-in was never the only way to get this done. The browser tool on the home page takes a loop from load to playable kit in one screen: transient detection finds each hit, the hits land on Kick, Snare and Hat pads you can tap immediately, and the export gives you files that drop straight into any sampler. You can follow the whole route in a minute using the worked example below — no install, no sign-up, no settings to configure before you hear results. And where a drumkit clone plugin would hide its hit detection behind a compiled binary, this one hands you the sensitivity dial, so a ghost note the slicer misses is one notch away."
     },
     {
       "id": "slice-a-loop-in-the-browser",
       "title": "Slice a loop into a kit: the worked example",
-      "body": "The fastest way to understand the tool is to run it on the example that ships with it — a credited Casio MT-40 pattern released under a CC license, so you can follow along without digging up a file of your own. Every step below is what actually happens on the home page, in order.",
+      "body": "The fastest way to understand the tool is to run it on the example that ships with it — a credited Casio MT-40 pattern released under a [Creative Commons license](https://creativecommons.org/licenses/), so you can follow along without digging up a file of your own. Every step below is what actually happens on the home page, in order.",
       "items": [
         {
           "title": "Load the example loop",
@@ -47,7 +47,7 @@
     {
       "id": "what-you-export",
       "title": "What you get when you export",
-      "body": "Two export buttons cover both ways you might want the kit. Export kit ZIP produces 16-bit WAV one-shots named by category — kick-01.wav, snare-01.wav, hat-01.wav and so on — so a full kit unpacks as a set of clearly labelled files rather than a pile of anonymous slices. Export kit WAV gives you the whole kit combined into a single WAV file instead. Either way, the processing stays local in your browser: the audio is never uploaded, and you never create an account to get the files."
+      "body": "Two export buttons cover both ways you might want the kit. Export kit ZIP produces 16-bit WAV one-shots named by category — kick-01.wav, snare-01.wav, hat-01.wav and so on — so a full kit unpacks as a set of clearly labelled files rather than a pile of anonymous slices. Export kit WAV gives you the whole kit combined into a single WAV file instead. Either way, the processing stays local in your browser: the audio is never uploaded, and you never create an account to get the files. It is also the difference a drumkit clone plugin could never offer: a plug-in ships a fixed set of its own sounds, while every one-shot here is recut from the loop you brought, so the kit always sounds like your source material."
     },
     {
       "id": "load-the-kit-into-your-daw",
@@ -56,7 +56,7 @@
       "items": [
         {
           "title": "Open a sampler or drum rack",
-          "body": "Create an instrument track and load your DAW's stock sampler: Drum Rack in Ableton Live, FPC in FL Studio, the Sampler in Logic Pro, a Group with samplers in Maschine, or whatever equivalent your host offers. Every one of them takes plain WAV files the same way, so the exported kit behaves identically wherever it lands."
+          "body": "Create an instrument track and load your DAW's stock sampler: [Drum Rack in Ableton Live](https://www.ableton.com/en/manual/drum-racks/), FPC in FL Studio, the Sampler in Logic Pro, a Group with samplers in Maschine, or whatever equivalent your host offers. Every one of them takes plain WAV files the same way, so the exported kit behaves identically wherever it lands."
         },
         {
           "title": "Drag the files onto pads",
@@ -87,7 +87,7 @@
         },
         {
           "title": "What actually differs for the job",
-          "body": "For turning a loop into a playable kit, almost nothing. The end product in both cases is one-shots played from your DAW's own sampler, and this tool's export is built to make that handoff direct. A plug-in would save you loading files into the rack; the browser route costs you that one drag-and-drop and gives up nothing else in the result."
+          "body": "For turning a loop into a playable kit, almost nothing. The end product in both cases is one-shots played from your DAW's own sampler, and this tool's export is built to make that handoff direct. A plug-in would save you loading files into the rack; the browser route costs you that one drag-and-drop and gives up nothing else in the result. The honest framing is that this page does the drumkit clone plugin's job by shipping as a web page instead of a binary: same one-shot export, no installer, and a kit you can hear in a hardware sampler as easily as in your DAW."
         }
       ]
     }

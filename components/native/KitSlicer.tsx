@@ -68,6 +68,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
   const [audioBlocked, setAudioBlocked] = useState(false);
   const requestId = useRef(0);
   const [listening, setListening] = useState<number | null>(null);
+  const [keysShown, setKeysShown] = useState(false);
   const [overrides, setOverrides] = useState<Map<number, string>>(new Map());
   const [over, setOver] = useState(false);
   const [depth, setDepth] = useState<16 | 24>(16);
@@ -585,6 +586,16 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           </div>
         </div>
         <div className="ss-tool-part">
+          <div className="ss-padbar">
+            <button
+              type="button"
+              className="ss-quiet ss-keys-toggle"
+              aria-expanded={keysShown}
+              onClick={() => setKeysShown((v) => !v)}
+            >
+              {keysShown ? t.keysHide : t.keysShow}
+            </button>
+          </div>
           <div className="ss-pads" role="group" aria-label="Pad kit">
             {pads.length === 0
               ? PLACEHOLDER_BUCKETS.map((bucket) => (
@@ -616,6 +627,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                       >
                         {name}
                       </button>
+                      {keysShown && (
                       <button
                         type="button"
                         className="keybtn"
@@ -625,6 +637,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                       >
                         {listening === i ? t.keyPrompt : padKeys.get(i)}
                       </button>
+                      )}
                     </div>
                   );
                 })}
@@ -633,10 +646,7 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           <div className="ss-resulton" data-tool-output="" aria-live="polite">
             <p className="hint">{summary}</p>
             <p className="ss-bpm">{bpmLine}</p>
-            {kit ? (
-              <button type="button" className="ss-quiet ss-addaudio" onClick={() => changeRef.current?.click()}>{t.addAudio}</button>
-            ) : null}
-            <p className="hint ss-slices-title">{t.slicesTitle}</p>
+          <p className="hint ss-slices-title">{t.slicesTitle}</p>
             <ul className="ss-slices">
               {(kit?.hits ?? []).map((hit, i) => {
                 const name = hitName(hit);
@@ -662,6 +672,10 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                 );
               })}
             </ul>
+            <p className="ss-more-actions">
+              <button type="button" className="ss-quiet" onClick={() => fileRef.current?.click()}>{t.addAudio}</button>
+              <span className="hint">{t.addAudioHint}</span>
+            </p>
           </div>
           <div className="ss-tool-foot ss-export-foot">
             <div className="ss-export-buttons">

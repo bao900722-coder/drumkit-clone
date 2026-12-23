@@ -12,6 +12,12 @@ export default function AboutPage({content,config,route}:NativeRouteProps){
     </Section>
     {content.sections.map((s,i)=><Section key={s.id} title={s.title} id={s.id} band={!!s.steps}>
       <p>{renderCopy(s.body)}</p>
+      {s.id === "what-it-is" && (
+        <figure className="ss-figure">
+          <img src="/images/studio-moment.png" alt="Diagram of a drum loop sliced at its transients: the slices, colour-coded kick, snare and hat, drop onto a four-by-four pad grid" width={800} height={450} loading="lazy" />
+          <figcaption>The whole idea in one picture: a loop is sliced at its transients and every one-shot lands on a playable pad — kick, snare and hat colour-coded.</figcaption>
+        </figure>
+      )}
       {(s.items||s.steps)&&<Points ordered={!!s.steps} items={(s.steps??s.items??[]).map(p=>({title:p.title,text:p.body}))}/>}
     </Section>)}
 
