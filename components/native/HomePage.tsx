@@ -10,7 +10,7 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   const blocks: ReactNode[] = [];
   for (const s of content.sections) {
-    if (s.items || s.steps) {
+    if (s.items?.length || s.steps?.length) {
       blocks.push(
         <Section key={s.id} id={s.id === "casio-example-walkthrough" ? "how-it-works" : s.id} title={s.title} lead={s.body} band={!!s.steps}>
           <Points ordered={!!s.steps} items={(s.steps ?? s.items ?? []).map(p => ({ title: p.title, text: p.body }))} />
@@ -22,6 +22,11 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
           )}
           {s.id === "formats-and-privacy" && <a href={content.ctas[1].href}>{content.ctas[1].label}</a>}
         </Section>
+      );
+    } else if (s.items || s.steps) {
+      // An empty list is the page's own closer: one line, one action back to the tool.
+      blocks.push(
+        <Closing id={s.id} title={s.title} line={s.body} action={<a className="ss-primary" href="#kit">{content.ctas[0].label}</a>} />
       );
     } else {
       blocks.push(
