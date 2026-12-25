@@ -1,0 +1,74 @@
+{
+  "title": "Drumkit Clone Download — Free Browser Tool, No Install",
+  "description": "There's no Drumkit Clone download to install: it's a free browser tool. Drop in a loop, export your kit as WAV one-shots in a ZIP, and load it into your DAW.",
+  "h1": "Drumkit Clone Download: Nothing to Install, Your Kit Downloads as WAV + ZIP",
+  "heroText": "You searched for a download, so here is the straight answer first: there is no installer or app. Drumkit Clone is a free web tool that runs in your browser — no sign-up, nothing to set up. Open it and start slicing right away.",
+  "ctas": [
+    {
+      "label": "Open the tool now",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "nothing-to-install",
+      "title": "There is nothing to download before you start",
+      "body": "The only download button on this site downloads your own work, and the tool itself lives on a web page. Click through to [the tool on the home page](/), and the whole kit-making process is on one screen: drop in audio, the hits are sliced and sorted onto pads, and you export. No account to create, no email to give, no trial timer — the same first screen every visitor gets is the full tool, free."
+    },
+    {
+      "id": "what-you-download",
+      "title": "What you actually download is your own kit",
+      "body": "Drop in a drum loop, a one-shot, or a whole song, and the slicer cuts it into individual hits sorted as kick, snare and hat. When you're happy with the pads, the export controls are the download: Export kit ZIP unpacks as 16-bit WAV one-shots named by category — kick-01.wav, snare-01.wav, hat-01.wav and on — while Export kit WAV gives you the whole kit combined into a single WAV file. One file or many, what lands on your disk is the kit you just built from your own audio.",
+      "items": [
+        {
+          "title": "Export kit ZIP",
+          "body": "A folder of clean one-shots, named so your sampler already knows what each file is before you audition it."
+        },
+        {
+          "title": "Export kit WAV",
+          "body": "The full kit in one combined WAV, handy for archiving or for dropping the whole performance into a track."
+        }
+      ]
+    },
+    {
+      "id": "free-and-its-limits",
+      "title": "What free covers — and the one thing it won't promise",
+      "body": "Everything above is the whole product: there is no paid tier, so nothing is held back behind an upgrade. The honest limit is speed — the tool does its work on your device and doesn't promise instant results, so a long file simply takes a friendly wait with a progress readout while the page stays usable. If a paid lane ever appears, its direction is faster processing and batch export; until that exists, this is the complete tool."
+    },
+    {
+      "id": "browsers",
+      "title": "Works where your browser works",
+      "body": "Modern desktop and mobile browsers both run the tool, so the same page serves your studio machine and your phone. Nothing to install on either, nothing to keep updated — a new session is a page refresh away, wherever you happen to be working."
+    },
+    {
+      "id": "use-the-files",
+      "title": "What to do with the files once you have them",
+      "body": "The one-shots are ordinary WAV files, so using them is loading, not installing: unpack the ZIP and drag the category-named hits into your DAW's sampler or onto MPC-style pads, kicks on the low pads, snares and hats above them — the layout you already play. For the full step-by-step, including which stock sampler your DAW ships with, the [DAW and sampler setup walkthrough](/drumkit-clone-plugin/) covers it in detail."
+    },
+    {
+      "id": "privacy",
+      "title": "Your audio never leaves the page",
+      "body": "All the slicing and sorting happens in your browser — the audio you drop in is never uploaded anywhere. The only files that ever leave the page are the kit files you download yourself, onto your own device. That's also why there's no account: there's no server holding anything of yours."
+    },
+    {
+      "id": "run-the-check",
+      "title": "Check it yourself in a minute",
+      "body": "Everything on this page is only worth claiming if it holds when you try it, so here is the exact check this page is held to — the same one you can run on the tool right now: open the tool, load the example loop, run Export kit WAV and Export kit ZIP, and confirm the ZIP unpacks to WAVs named kick, snare and hat. If that check passes for you, the download you came here for already works — and your own loop is the only thing standing between you and a kit of your own.",
+      "items": [
+        {
+          "title": "1. Load the example loop",
+          "body": "Open the tool on the home page and select the example loop — no file of your own needed for the check."
+        },
+        {
+          "title": "2. Run both exports",
+          "body": "Export kit WAV, then Export kit ZIP. Both should finish and land a file in your downloads."
+        },
+        {
+          "title": "3. Open the ZIP",
+          "body": "Confirm it unpacks to WAV files named by category: kick-01, snare-01, hat-01, and on."
+        }
+      ]
+    }
+  ]
+}
