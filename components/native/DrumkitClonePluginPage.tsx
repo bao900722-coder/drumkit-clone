@@ -25,7 +25,7 @@ export default function DrumkitClonePluginPage({ content, config, route }: Nativ
         </Section>
       ) : null}
       <Section id="related" title="Related pages">
-        <p><a href="/about/">About Drumkit Clone</a> — how the tool works and what it does not do · <a href="/pricing/">Pricing</a> — what stays free and what Studio adds</p>
+        <p><a href="/drumkit-clone-download/">Download</a> — what the kit download actually is (WAV + ZIP, no install) · <a href="/about/">About Drumkit Clone</a> — how the tool works and what it does not do · <a href="/pricing/">Pricing</a> — what stays free and what Studio adds</p>
       </Section>
       {cta ? (
         <Closing

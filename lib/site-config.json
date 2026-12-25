@@ -221,6 +221,17 @@
       "navLabel": "Plugin",
       "lastModified": "2026-12-23",
       "canonical": "/drumkit-clone-plugin/"
+    },
+    {
+      "path": "/drumkit-clone-download/",
+      "contentKey": "drumkit-clone-download",
+      "role": "landing_variant",
+      "title": "Drumkit Clone Download — Free Browser Tool, No Install",
+      "description": "There's no Drumkit Clone download to install: it's a free browser tool. Drop in a loop, export your kit as WAV one-shots in a ZIP, and load it into your DAW.",
+      "index": true,
+      "navLabel": "Download",
+      "lastModified": "2026-12-25",
+      "canonical": "/drumkit-clone-download/"
     }
   ],
   "nav": [
@@ -231,6 +242,10 @@
     {
       "label": "Plugin",
       "href": "/drumkit-clone-plugin/"
+    },
+    {
+      "label": "Download",
+      "href": "/drumkit-clone-download/"
     },
     {
       "label": "About",
@@ -727,6 +742,10 @@
         {
           "label": "Plugin",
           "href": "/drumkit-clone-plugin/"
+        },
+        {
+          "label": "Download",
+          "href": "/drumkit-clone-download/"
         },
         {
           "label": "About",
