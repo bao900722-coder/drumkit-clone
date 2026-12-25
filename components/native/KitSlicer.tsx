@@ -535,7 +535,6 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           <input ref={changeRef} id="dkcChangeFile" type="file" accept={ACCEPT} className="ss-hidden-file" aria-hidden="true" tabIndex={-1} onChange={resetInput} />
           <div className="ss-filebar">
             <span className="ss-filename">{fileName}</span>
-            <button type="button" className="ss-quiet" onClick={() => changeRef.current?.click()}>{t.changeFile}</button>
           </div>
           {state === "empty" && (
             <button type="button" className="ss-quiet ss-example" data-shipsite-example="" onClick={() => void loadExample()}>{t.exampleLoad}</button>
@@ -690,25 +689,8 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
                 }}>
                 {t.exportWav}
               </button>
-              {studio.open ? (
-                <Field label={t.exportDepth} htmlFor="export-depth">
-                  <select id="export-depth" value={depth} onChange={(e) => setDepth(e.target.value === "24" ? 24 : 16)}>
-                    <option value="16">{t.depth16}</option>
-                    <option value="24">{t.depth24}</option>
-                  </select>
-                </Field>
-              ) : null}
             </div>
-            {depth === 24 && !studio.entitled ? (
-              <p className="hint" role="status">
-                {t.studioGate}
-                {studio.open ? <> <a href="/api/pay/checkout?plan=studio">{t.studioUnlockCta}</a></> : null}
-              </p>
-            ) : depth === 24 && studio.entitled ? (
-              <p className="hint">{t.studioUnlocked}</p>
-            ) : (
-              <span className="hint">{kit && kit.hits.length === 0 ? t.exportEmptyHint : t.exportHint}</span>
-            )}
+            <span className="hint">{kit && kit.hits.length === 0 ? t.exportEmptyHint : t.exportHint}</span>
           </div>
         </div>
       </div>
@@ -729,6 +711,23 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           />
         </Field>
         <p className="hint">{t.sensitivityLow} · {t.sensitivityHigh}</p>
+        {studio.open ? (
+          <Field label={t.exportDepth} htmlFor="export-depth">
+            <select id="export-depth" value={depth} onChange={(e) => setDepth(e.target.value === "24" ? 24 : 16)}>
+              <option value="16">{t.depth16}</option>
+              <option value="24">{t.depth24}</option>
+            </select>
+          </Field>
+        ) : null}
+        <button type="button" className="ss-quiet" onClick={() => changeRef.current?.click()}>{t.changeFile}</button>
+        {depth === 24 && !studio.entitled ? (
+          <p className="hint" role="status">
+            {t.studioGate}
+            {studio.open ? <> <a href="/api/pay/checkout?plan=studio">{t.studioUnlockCta}</a></> : null}
+          </p>
+        ) : depth === 24 && studio.entitled ? (
+          <p className="hint">{t.studioUnlocked}</p>
+        ) : null}
       </details>
     </section></div>
   );
