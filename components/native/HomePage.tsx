@@ -49,6 +49,23 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
               <figcaption>From loop to kit: the browser runs the beat slicing, the pads let you audition every slice, and the WAV export hands the kit back as files.</figcaption>
             </figure>
           )}
+          {s.id === "free-download-explained" && s.table && (
+            <div className="ss-scroll">
+              <table>
+                <thead>
+                  <tr>{s.table.columns.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
+                </thead>
+                <tbody>
+                  {s.table.rows.map((r) => (
+                    <tr key={r.cells[0]}>
+                      <th scope="row">{r.cells[0]}</th>
+                      <td>{r.cells[1]}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
           {s.id === "free-vs-studio" && (
             <div>
               <PayAction href="/api/pay/checkout?plan=studio" label="Unlock Studio — $9 once" />
@@ -93,11 +110,11 @@ export default function HomePage({ route, config, content }: NativeRouteProps) {
     <SitePage config={config} route={route}>
       <HeroTool id="kit" title={content.h1} intro={content.heroText}>
         <KitSlicer strings={t} />
+        <p className="hint ss-example-credit" data-shipsite-example-credit="">
+          {t.exampleCredit}{" "}
+          <a href={t.exampleCreditHref} target="_blank" rel="noreferrer">{t.commonsLink}</a>
+        </p>
       </HeroTool>
-      <p className="hint ss-example-credit" data-shipsite-example-credit="">
-        {t.exampleCredit}{" "}
-        <a href={t.exampleCreditHref} target="_blank" rel="noreferrer">{t.commonsLink}</a>
-      </p>
       {blocks}
     </SitePage>
   );
