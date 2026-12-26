@@ -635,49 +635,11 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           <div className="ss-resulton" data-tool-output="" aria-live="polite">
             <p className="hint">{summary}</p>
             <p className="ss-bpm">{bpmLine}</p>
-          <details className="ss-slices-fold">
-            <summary className="hint ss-slices-title">{t.slicesTitle}</summary>
-            <ul className="ss-slices">
-              {(kit?.hits ?? []).map((hit, i) => {
-                const name = hitName(hit);
-                const isPlaying = playing.has(i);
-                return (
-                  <li key={`${hit.bucket}-${hit.index}`}>
-                    <button
-                      type="button"
-                      className="ss-slice-row"
-                      data-bucket={hit.bucket}
-                      style={{ "--bucket": `var(--kit-${hit.bucket})` } as CSSProperties}
-                      aria-pressed={isPlaying}
-                      aria-label={isPlaying ? formatTemplate(t.padStop, { name }) : formatTemplate(t.padPlay, { name })}
-                      onClick={() => toggleHit(i)}
-                    >
-                      <span className="ss-slice-dot" aria-hidden="true" />
-                      <span className="ss-slice-name">{name}</span>
-                      <span className="ss-slice-meta">
-                        {hit.time.toFixed(1)}s · {Math.max(1, Math.round(((hit.endSample - hit.startSample) / (bufferRef.current?.sampleRate ?? 44100)) * 1000))} ms
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </details>
           </div>
           <div className="ss-tool-foot ss-export-foot">
             <div className="ss-export-buttons">
               <button type="button" className="ss-primary ss-export" data-export="zip" data-shipsite-export="zip" disabled={!kit || kit.hits.length === 0} onClick={exportZip}>
                 {t.exportZip}
-              </button>
-              <button type="button" className="ss-primary ss-export ss-export-wav" data-export="wav" data-shipsite-export="wav" disabled={!kit || kit.hits.length === 0}
-                onClick={() => {
-                  const b = bufferRef.current;
-                  if (!b || !kit) return;
-                  if (depth === 24 && !studio.entitled) { track("paywall_shown"); return; }
-                  track("export", { format: "wav", depth });
-                  downloadKitWav(b, kit.hits, fileName, depth);
-                }}>
-                {t.exportWav}
               </button>
             </div>
             <span className="hint">{kit && kit.hits.length === 0 ? t.exportEmptyHint : t.exportHint}</span>
@@ -709,6 +671,17 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
             </select>
           </Field>
         ) : null}
+        {!(depth === 24 && !studio.entitled) ? (
+          <button type="button" className="ss-quiet ss-export-wav" data-export="wav" data-shipsite-export="wav" disabled={!kit || kit.hits.length === 0}
+            onClick={() => {
+              const b = bufferRef.current;
+              if (!b || !kit) return;
+              track("export", { format: "wav", depth });
+              downloadKitWav(b, kit.hits, fileName, depth);
+            }}>
+            {t.exportWav}
+          </button>
+        ) : null}
         <button type="button" className="ss-quiet" onClick={() => changeRef.current?.click()}>{t.changeFile}</button>
         <button
           type="button"
@@ -719,10 +692,14 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           {keysShown ? t.keysHide : t.keysShow}
         </button>
         {depth === 24 && !studio.entitled ? (
-          <p className="hint" role="status">
-            {t.studioGate}
-            {studio.open ? <> <a href="/api/pay/checkout?plan=studio">{t.studioUnlockCta}</a></> : null}
-          </p>
+          studio.open ? (
+            <div data-shipsite-paywall="" data-shipsite-moment="limit" data-shipsite-offer="studio-intro" role="status">
+              <p className="hint">{t.studioGate}</p>
+              <a href="/api/pay/checkout?plan=studio" className="ss-quiet" data-shipsite-cta="" data-shipsite-moment="limit" data-shipsite-offer="studio-intro" data-shipsite-checkout="" data-product="studio">{t.studioUnlockCta}</a>
+            </div>
+          ) : (
+            <p className="hint" role="status">{t.studioGate}</p>
+          )
         ) : depth === 24 && studio.entitled ? (
           <p className="hint">{t.studioUnlocked}</p>
         ) : null}
