@@ -51,6 +51,33 @@
       "title": "Try the Casio MT-40 loop, step by step"
     },
     {
+      "body": "Cloning a kit is five steps in the browser: drop audio in, the slicer cuts and groups the hits, you audition on the pads, you export. There is no drumkit clone plugin to install — [why the browser tool is the whole tool](/drumkit-clone-plugin/) — and [what you download](/drumkit-clone-download/) is always the kit built from your own audio.",
+      "id": "how-to-clone",
+      "steps": [
+        {
+          "body": "Select Choose file and pick your audio — WAV, MP3, FLAC or OGG — or Try an example loop to follow along. Nothing uploads: the file is read in your browser.",
+          "title": "1. Drop in a loop or a whole song"
+        },
+        {
+          "body": "Transient detection finds each drum hit and cuts it into its own one-shot. The sensitivity control narrows or widens what counts as a hit, and Slice again reruns the cut.",
+          "title": "2. The hits are sliced automatically"
+        },
+        {
+          "body": "Every slice is sorted by category, so kicks, snares and hats land on their own colour-coded pads, with anything that fits neither under Other.",
+          "title": "3. Slices are grouped onto kick, snare and hat pads"
+        },
+        {
+          "body": "Tap a pad — or play the mapped keyboard keys — to hear each slice. If a hit landed on the wrong pad, lower the sensitivity and slice again.",
+          "title": "4. Audition the kit on the pads"
+        },
+        {
+          "body": "Export kit ZIP saves a ZIP of category-named 16-bit WAV one-shots; Export kit WAV saves the single combined kit stem. Both download straight from your browser.",
+          "title": "5. Export your kit"
+        }
+      ],
+      "title": "How to clone a drum kit from any song"
+    },
+    {
       "body": "There is no account, no upload and no copy of your audio kept anywhere: the slicing, sorting and playback all happen on your device, using the same browser sound standard that powers browser drum machines and sequencers [MDN, the official web standards documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API).",
       "id": "formats-and-privacy",
       "items": [
@@ -68,6 +95,16 @@
     {
       "body": "Drumkit Clone is a free browser tool, not a download: there is no installer, no account and nothing to pay for. The files you can download are the results of your own audio — after slicing, Export kit ZIP saves a ZIP of category-named 16-bit WAV one-shots to your device, and Export kit WAV saves the combined 16-bit kit stem. There is no bundled sample pack to grab: whichever wav export you pick — the combined kit stem or the ZIP — it is always the kit built from your own loop. So a drumkit clone free download really means: open the page, drop in a loop, and download the kit it builds from it.",
       "id": "free-download-explained",
+      "table": {
+        "columns": ["What you download", "The file you get"],
+        "rows": [
+          { "cells": ["Kick one-shots", "kick-01.wav, kick-02.wav, … — 16-bit WAV, one file per kick hit"] },
+          { "cells": ["Snare one-shots", "snare-01.wav, snare-02.wav, … — one file per snare hit"] },
+          { "cells": ["Hat one-shots", "hat-01.wav, hat-02.wav, … — one file per hat hit"] },
+          { "cells": ["The whole kit as a ZIP", "your-loop-name-kit.zip — every category-named one-shot in one download"] },
+          { "cells": ["The combined kit stem", "one 16-bit WAV holding the whole kit"] }
+        ]
+      },
       "items": [
         {
           "body": "Nothing to install and no sign-up: open the page and use the tool straight away, on desktop or in a current mobile browser.",
@@ -118,6 +155,22 @@
     {
       "question": "Does it work on a phone or tablet?",
       "answer": "Yes, in a current browser. Everything runs on your device, so a long song takes longer on a phone than on a desktop, and the pads play by touch; a physical keyboard makes playing the kit faster."
+    },
+    {
+      "question": "What is a drumkit clone?",
+      "answer": "A kit of one-shot drum samples extracted from an existing recording: every kick, snare and hat hit in a loop or song is sliced out, grouped by category, made playable on a pad grid, and exportable as WAV files you can load into any sampler or drum rack."
+    },
+    {
+      "question": "Is this drumkit clone free?",
+      "answer": "Yes. Slicing, the pads and both 16-bit exports are fully free — no sign-up, no account, no upload. You open the page and use the whole tool straight away."
+    },
+    {
+      "question": "Do I need a plugin or an install?",
+      "answer": "No. Drumkit Clone is a browser tool, not software: there is no VST, no app and nothing to install. The honest reasons, and what a plug-in could never give you here, are on the [drumkit clone plugin](/drumkit-clone-plugin/) page."
+    },
+    {
+      "question": "Where do I get the kit?",
+      "answer": "You build it yourself: drop in a loop, then export — a ZIP of category-named WAV one-shots or the single combined kit WAV. The [drumkit clone download](/drumkit-clone-download/) page explains exactly what those files are."
     },
     {
       "question": "Is this the same tool as nodruma?",

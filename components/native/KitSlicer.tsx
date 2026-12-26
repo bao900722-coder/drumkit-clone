@@ -585,16 +585,6 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           </div>
         </div>
         <div className="ss-tool-part">
-          <div className="ss-padbar">
-            <button
-              type="button"
-              className="ss-quiet ss-keys-toggle"
-              aria-expanded={keysShown}
-              onClick={() => setKeysShown((v) => !v)}
-            >
-              {keysShown ? t.keysHide : t.keysShow}
-            </button>
-          </div>
           <div className="ss-pads" role="group" aria-label="Pad kit">
             {pads.length === 0
               ? PLACEHOLDER_BUCKETS.map((bucket) => (
@@ -720,6 +710,14 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           </Field>
         ) : null}
         <button type="button" className="ss-quiet" onClick={() => changeRef.current?.click()}>{t.changeFile}</button>
+        <button
+          type="button"
+          className="ss-quiet"
+          aria-expanded={keysShown}
+          onClick={() => setKeysShown((v) => !v)}
+        >
+          {keysShown ? t.keysHide : t.keysShow}
+        </button>
         {depth === 24 && !studio.entitled ? (
           <p className="hint" role="status">
             {t.studioGate}
