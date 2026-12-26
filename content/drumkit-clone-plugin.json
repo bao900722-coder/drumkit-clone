@@ -47,7 +47,33 @@
     {
       "id": "what-you-export",
       "title": "What you get when you export",
-      "body": "Two export buttons cover both ways you might want the kit. Export kit ZIP produces 16-bit WAV one-shots named by category — kick-01.wav, snare-01.wav, hat-01.wav and so on — so a full kit unpacks as a set of clearly labelled files rather than a pile of anonymous slices. Export kit WAV gives you the whole kit combined into a single WAV file instead. Either way, the processing stays local in your browser: the audio is never uploaded, and you never create an account to get the files. It is also the difference a drumkit clone plugin could never offer: a plug-in ships a fixed set of its own sounds, while every one-shot here is recut from the loop you brought, so the kit always sounds like your source material. The files themselves are plain PCM WAV — the format every DAW reads without a converter, as [Wikipedia\u2019s WAV overview](https://en.wikipedia.org/wiki/WAV) documents. For the download side of the same story — what each export contains and how the kit arrives as WAV + ZIP with nothing to install — see the [drumkit clone download page](/drumkit-clone-download/)."
+      "body": "Two export buttons cover both ways you might want the kit:",
+      "items": [
+        {
+          "title": "Export kit ZIP: labelled one-shots",
+          "body": "Export kit ZIP produces 16-bit WAV one-shots named by category — kick-01.wav, snare-01.wav, hat-01.wav and so on — so a full kit unpacks as a set of clearly labelled files rather than a pile of anonymous slices."
+        },
+        {
+          "title": "Export kit WAV: the whole kit in one file",
+          "body": "Export kit WAV gives you the whole kit combined into a single WAV file instead."
+        },
+        {
+          "title": "Local processing, no account",
+          "body": "Either way, the processing stays local in your browser: the audio is never uploaded, and you never create an account to get the files."
+        },
+        {
+          "title": "Recut from your loop, not a fixed set",
+          "body": "This is also the difference a drumkit clone plugin could never offer: a plug-in ships a fixed set of its own sounds, while every one-shot here is recut from the loop you brought, so the kit always sounds like your source material."
+        },
+        {
+          "title": "Plain PCM WAV",
+          "body": "The files themselves are plain PCM WAV — the format every DAW reads without a converter, as [Wikipedia\u2019s WAV overview](https://en.wikipedia.org/wiki/WAV) documents."
+        },
+        {
+          "title": "What each export contains, in detail",
+          "body": "For the download side of the same story — what each export contains and how the kit arrives as WAV + ZIP with nothing to install — see the [drumkit clone download page](/drumkit-clone-download/)."
+        }
+      ]
     },
     {
       "id": "load-the-kit-into-your-daw",
