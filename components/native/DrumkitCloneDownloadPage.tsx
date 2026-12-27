@@ -17,9 +17,6 @@ export default function DrumkitCloneDownloadPage({ content, config, route }: Nat
           {s.items && <Points ordered={!!s.steps} items={s.items.map(p => ({ title: p.title, text: p.body }))} />}
         </Section>
       ))}
-      <Section id="related" title="Related pages">
-        <p><a href="/drumkit-clone-plugin/">Plugin page</a> — the DAW and sampler setup walkthrough · <a href="/">Drumkit Clone</a> — the free browser tool itself</p>
-      </Section>
       {cta ? (
         <Closing
           title="Your kit, downloaded in a minute"
