@@ -14,7 +14,7 @@
     {
       "id": "nothing-to-install",
       "title": "There is nothing to download before you start",
-      "body": "The only download button on this site downloads your own work, and the tool itself lives on a web page. Click through to [the tool on the home page](/), and the whole kit-making process is on one screen: drop in audio, the hits are sliced and sorted onto pads, and you export. No account to create, no email to give, no trial timer — the same first screen every visitor gets is the full tool, free."
+      "body": "The only download button on this site downloads your own work, and the tool itself lives on a web page. Click through to [the tool on the home page](/), and the whole kit-making process is on one screen: drop in audio, the hits are sliced and sorted onto pads, and you export. Modern desktop and mobile browsers both run the tool, so the same page serves your studio machine and your phone — nothing to install on either, nothing to keep updated. No account to create, no email to give, no trial timer — the same first screen every visitor gets is the full tool, free."
     },
     {
       "id": "what-you-download",
@@ -37,11 +37,6 @@
       "body": "Everything above is the whole product: there is no paid tier, so nothing is held back behind an upgrade. The honest limit is speed — the tool does its work on your device and doesn't promise instant results, so a long file simply takes a friendly wait with a progress readout while the page stays usable. If a paid lane ever appears, its direction is faster processing and batch export; until that exists, this is the complete tool."
     },
     {
-      "id": "browsers",
-      "title": "Works where your browser works",
-      "body": "Modern desktop and mobile browsers both run the tool, so the same page serves your studio machine and your phone. Nothing to install on either, nothing to keep updated — a new session is a page refresh away, wherever you happen to be working."
-    },
-    {
       "id": "use-the-files",
       "title": "What to do with the files once you have them",
       "body": "The one-shots are ordinary WAV files, so using them is loading, not installing: unpack the ZIP and drag the category-named hits into your DAW's sampler or onto MPC-style pads, kicks on the low pads, snares and hats above them — the layout you already play. For the full step-by-step, including which stock sampler your DAW ships with, the [DAW and sampler setup walkthrough](/drumkit-clone-plugin/) covers it in detail."
@@ -54,7 +49,7 @@
     {
       "id": "run-the-check",
       "title": "Check it yourself in a minute",
-      "body": "Everything on this page is only worth claiming if it holds when you try it, so here is the exact check this page is held to — the same one you can run on the tool right now: open the tool, load the example loop, run Export kit WAV and Export kit ZIP, and confirm the ZIP unpacks to WAVs named kick, snare and hat. If that check passes for you, the download you came here for already works — and your own loop is the only thing standing between you and a kit of your own.",
+      "body": "Everything on this page is only worth claiming if it holds when you try it, so here is the exact check this page is held to — the same one you can run on the tool right now: open the tool, load the example loop, run Export kit WAV and Export kit ZIP, and confirm the ZIP unpacks to WAVs named kick, snare and hat. If that check passes for you, the download you came here for already works — and your own loop is the only thing standing between you and a kit of your own. Where to go from here: the [plugin page walkthrough](/drumkit-clone-plugin/) covers loading the finished kit into your DAW's sampler, and [the tool on the home page](/) is where the slicing happens.",
       "items": [
         {
           "title": "1. Load the example loop",
