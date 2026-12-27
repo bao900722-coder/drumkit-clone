@@ -137,6 +137,12 @@
       "title": "Free to slice. One optional Studio unlock."
     },
     {
+      "body": "A drumkit clone means turning one drum recording into a playable set of separate drum sounds. This tool does it in the browser: drop in a loop, and transient detection cuts every hit into a one-shot sorted onto kick, snare and hat pads. It is not a sound library — nothing is downloaded or bundled; every sound in the kit is recut from the audio you brought. Original example: load the built-in Casio MT-40 pattern (© Maximilian Schönherr, CC BY-SA 4.0, via Wikimedia Commons) and you get a kit of MT-40 kick, snare and hat one-shots that this page produced itself — no third-party pack involved.",
+      "id": "what-is-a-drumkit-clone",
+      "items": [],
+      "title": "What is a drumkit clone?"
+    },
+    {
       "body": "Your loop is waiting: drop it in above and play the kit it hands back.",
       "id": "get-the-kit",
       "items": [],
@@ -175,6 +181,14 @@
     {
       "question": "Is this the same tool as nodruma?",
       "answer": "No. Drumkit Clone is an independent browser tool; nodruma is a separate free, open-source cloning app by another developer (as of 18 Dec 2026, [nodruma on GitHub](https://github.com/audiohacking/nodruma)). Both turn loops into kits — try whichever fits your workflow."
+    },
+    {
+      "question": "Is this drumkit clone a sample pack I can download?",
+      "answer": "No. Drumkit Clone is a free browser tool. The only files it produces are the WAV one-shots and ZIP it exports from your own loop, so every kit is unique to the audio you drop in."
+    },
+    {
+      "question": "How is this different from buying a drum kit library?",
+      "answer": "A library ships fixed, pre-recorded sounds to everyone. Here the slicing happens on your audio in your browser, so a loop from your own song becomes your own kit — and nothing is uploaded."
     }
   ],
   "schema": {
