@@ -472,6 +472,11 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
         : formatTemplate(t.bpmLine, { bpm: kit.bpm })
       : t.bpmMissing
     : "";
+  // the public sample's own visible output: what the example produced, right
+  // beside its button (the result region further down stays the real tool's)
+  const exampleResult = kit
+    ? `${t.exampleResultLabel} ${kit.hits.length} ${t.oneShots} — ${counts.kick} ${t.kicksWord}, ${counts.snare} ${t.snaresWord}, ${counts.hat} ${t.hatsWord}.`
+    : `${t.exampleResultLabel} ${t.exampleResultIdle}`;
 
   const primaryLabel = state === "empty" || (state === "error" && !bufferRef.current) ? t.addAudio : state === "decoding" ? t.decoding : state === "working" ? t.slicing : state === "sliced" ? t.sliceAgain : t.sliceTransients;
   // actionable: a decoded buffer waiting to be sliced, a slice to redo, or a retry after an error
@@ -536,9 +541,12 @@ export default function KitSlicer({ strings: t }: { strings: UiStrings }) {
           <div className="ss-filebar">
             <span className="ss-filename">{fileName}</span>
           </div>
-          {state === "empty" && (
-            <button type="button" className="ss-quiet ss-example" data-shipsite-example="" onClick={() => void loadExample()}>{t.exampleLoad}</button>
-          )}
+          <div className="ss-example-area" data-product-demo="public-sample">
+            {state === "empty" && (
+              <button type="button" className="ss-quiet ss-example" data-shipsite-example="" data-demo-sample="" onClick={() => void loadExample()}>{t.exampleLoad}</button>
+            )}
+            <p className="ss-demo-result" data-demo-result="" aria-live="polite">{exampleResult}</p>
+          </div>
           <div className="ss-wave" aria-hidden="true">
             {kit ? (
               <svg viewBox="0 0 1000 120" preserveAspectRatio="none">

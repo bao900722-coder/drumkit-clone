@@ -71,7 +71,7 @@
           "title": "4. Audition the kit on the pads"
         },
         {
-          "body": "Export kit ZIP saves a ZIP of category-named 16-bit WAV one-shots; Export kit WAV saves the single combined kit stem. Both download straight from your browser.",
+          "body": "The download is named for your loop: load casio-mt40.mp3 and the ZIP arrives as casio-mt40-kit.zip. A hit-dense break can slice into dozens of one-shots — every one of them lands in the ZIP.",
           "title": "5. Export your kit"
         }
       ],
@@ -93,7 +93,7 @@
       "title": "Formats and where your file goes"
     },
     {
-      "body": "Drumkit Clone is a free browser tool, not a download: there is no installer, no account and nothing to pay for. The files you can download are the results of your own audio — after slicing, Export kit ZIP saves a ZIP of category-named 16-bit WAV one-shots to your device, and Export kit WAV saves the combined 16-bit kit stem. There is no bundled sample pack to grab: whichever wav export you pick — the combined kit stem or the ZIP — it is always the kit built from your own loop. So a drumkit clone free download really means: open the page, drop in a loop, and download the kit it builds from it.",
+      "body": "Drumkit Clone is a free browser tool, not a download: there is no installer, no account and nothing to pay for. A drumkit clone free download here means: open the page, drop in a loop, and download the kit it builds from your own audio.",
       "id": "free-download-explained",
       "table": {
         "columns": ["What you download", "The file you get"],

@@ -19,7 +19,21 @@
     {
       "id": "how-a-result-is-made",
       "title": "How a result is made",
-      "body": "Your file is read and processed entirely on your own device: the tool finds each drum hit by its transient, slices it into a one-shot, classifies it as kick, snare, hat or other, and lets you export the sorted kit as a WAV ZIP. Because the work happens on your device, a very long file takes longer on a slower machine or phone, and sorting is automatic rather than perfect — a busy break can land a hit on the wrong pad."
+      "body": "Your file is read and processed entirely on your own device: the tool finds each drum hit by its transient, slices it into a one-shot and classifies it as kick, snare, hat or other.",
+      "items": [
+        {
+          "title": "Export as a WAV ZIP",
+          "body": "The sorted kit downloads from the same page as a ZIP of WAV one-shots."
+        },
+        {
+          "title": "Speed follows your device",
+          "body": "Because the work happens on your device, a very long file takes longer on a slower machine or phone."
+        },
+        {
+          "title": "Sorting is automatic, not perfect",
+          "body": "A busy break can land a hit on the wrong pad — when that happens, a notch of sensitivity and a re-slice usually puts it right."
+        }
+      ]
     },
     {
       "id": "from-loop-to-kit",

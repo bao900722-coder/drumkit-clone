@@ -245,6 +245,15 @@ button:not(:disabled) { cursor: pointer; }
 .ss-tool[data-state="sliced"] .ss-kithint { display: none; }
 .ss-tool[data-state="empty"] .ss-tool-more { display: none; }
 
+/* the public sample keeps its own visible output: press the example and the
+   counts it produces show right beside it, separate from customer actions */
+.ss-example-area { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-block-start: 10px; }
+.ss-demo-result { margin: 0; font-size: 0.875rem; }
+
+/* data tables: the row-label column keeps its term on one line — at 390px it
+   got 106px and "Kick one-shots" wrapped; the .ss-scroll wrapper scrolls */
+.ss-scroll th[scope="row"] { min-inline-size: 10rem; }
+
 /* result line */
 .ss-resulton { display: none; }
 .ss-tool[data-state="sliced"] .ss-resulton { display: block; }

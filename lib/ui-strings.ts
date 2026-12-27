@@ -76,6 +76,8 @@ export type UiStrings = {
   // example loop + pad sample downloads
   exampleLoad: string;
   exampleLoading: string;
+  exampleResultLabel: string;
+  exampleResultIdle: string;
   exampleCredit: string;
   commonsLink: string;
   exampleCreditHref: string;
@@ -157,6 +159,8 @@ const en: UiStrings = {
   errSlice: "Slicing failed on this file — try another one.",
   exampleLoad: "Try an example loop",
   exampleLoading: "Loading the example loop…",
+  exampleResultLabel: "Sample result:",
+  exampleResultIdle: "run the example and the one-shot counts it produces appear here.",
   exampleCredit: "Example: Casio MT-40 pattern © Maximilian Schönherr, CC BY-SA 4.0 —",
   commonsLink: "Wikimedia Commons",
   exampleCreditHref: "https://commons.wikimedia.org/wiki/File:Casio_MT-40_Drumpattern.mp3",
